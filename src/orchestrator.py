@@ -270,3 +270,115 @@ def get_dft_queue(table: list[Candidate]) -> list[Candidate]:
              and c.stage_plausibility == "completed"
              and c.stage_dft_relax not in ("completed", "running")]
     return sorted(ready, key=lambda c: c.priority_score, reverse=True)
+
+
+# ---------------------------------------------------------------------------
+# Summary / display
+# ---------------------------------------------------------------------------
+
+def get_summary(table: list[Candidate]) -> dict:
+    """Structured summary for API/frontend consumption."""
+    by_stage: dict[str, int] = {}
+    for attr in ["stage_novelty", "stage_m3gnet", "stage_megnet",
+                 "stage_betenet", "stage_plausibility", "stage_dft_relax"]:
+        by_stage[attr] = sum(1 for c in table if getattr(c, attr) == "completed")
+
+    by_confidence: dict[str, int] = {}
+    for c in table:
+        by_confidence[c.confidence] = by_confidence.get(c.confidence, 0) + 1
+
+    by_prototype: dict[str, int] = {}
+    for c in table:
+        by_prototype[c.prototype] = by_prototype.get(c.prototype, 0) + 1
+
+    queue = get_dft_queue(table)
+    return {
+        "total": len(table),
+        "by_stage": by_stage,
+        "by_confidence": by_confidence,
+        "by_prototype": by_prototype,
+        "dft_queue": [{"id": c.id, "formula": c.formula, "score": c.priority_score}
+                      for c in queue[:10]],
+    }
+
+
+def print_summary(table: list[Candidate]) -> str:
+    """Human-readable summary table for terminal display."""
+    s = get_summary(table)
+    lines = [f"=== Candidate Table: {s['total']} candidates ===", "", "By prototype:"]
+    for proto, count in sorted(s["by_prototype"].items()):
+        lines.append(f"  {proto:15s} {count:4d}")
+    lines += ["", "By confidence:"]
+    for tier, count in sorted(s["by_confidence"].items()):
+        lines.append(f"  {tier:15s} {count:4d}")
+    lines += ["", "Stage completion:"]
+    for stage, count in s["by_stage"].items():
+        lines.append(f"  {stage.replace('stage_', ''):15s} {count:4d}/{s['total']}")
+    if s["dft_queue"]:
+        lines += ["", "DFT queue (top 10):"]
+        for e in s["dft_queue"]:
+            lines.append(f"  {e['formula']:15s} score={e['score']:.0f}")
+    return "\n".join(lines)
+
+
+def print_candidate(table: list[Candidate], formula: str) -> str:
+    """Detailed view of a single candidate."""
+    c = _find_candidate(table, formula)
+    if c is None:
+        return f"Candidate '{formula}' not found."
+    lines = [
+        f"=== {c.id} ({c.formula}) ===",
+        f"Prototype:    {c.prototype}",
+        f"Species map:  {c.species_map}",
+        f"Confidence:   {c.confidence} (score={c.priority_score:.0f})",
+        f"Next action:  {c.recommended_action}",
+    ]
+    if c.confidence_reasons:
+        lines.append(f"Reasons:      {', '.join(c.confidence_reasons)}")
+    lines.append("\n--- Stages ---")
+    for attr in [a for a in Candidate.__dataclass_fields__ if a.startswith("stage_")]:
+        lines.append(f"  {attr.replace('stage_', ''):15s} {getattr(c, attr)}")
+    lines.append("\n--- Results ---")
+    if c.is_novel is not None:
+        lines.append(f"  Novel:          {c.is_novel} (max Tc={c.max_known_tc_k}K)")
+    if c.e_above_hull_ev is not None:
+        lines.append(f"  E above hull:   {c.e_above_hull_ev:.4f} eV/atom")
+    if c.m3gnet_energy_per_atom is not None:
+        lines.append(f"  M3GNet E/atom:  {c.m3gnet_energy_per_atom:.4f} eV")
+    if c.megnet_eform is not None:
+        lines.append(f"  MEGNet Eform:   {c.megnet_eform:.4f} eV/atom")
+    if c.megnet_bandgap is not None:
+        lines.append(f"  MEGNet gap:     {c.megnet_bandgap:.4f} eV")
+    if c.tc_mean is not None:
+        lines.append(f"  Tc (BETE-NET):  {c.tc_mean:.1f} +/- {c.tc_std:.1f} K")
+        lines.append(f"  Lambda:         {c.lambda_mean:.2f} +/- {c.lambda_std:.2f}")
+    if c.dft_is_metallic is not None:
+        lines.append(f"  DFT metallic:   {c.dft_is_metallic}")
+    if c.dft_has_imaginary is not None:
+        lines.append(f"  DFT imaginary:  {c.dft_has_imaginary}")
+    if c.plausibility_flags:
+        lines.append("\n--- Plausibility Flags ---")
+        for flag in c.plausibility_flags:
+            lines.append(f"  ! {flag}")
+    if c.annotations:
+        lines.append("\n--- Annotations ---")
+        for ann in c.annotations:
+            lines.append(f"  [{ann.get('author', '?')}] {ann.get('text', '')}")
+    return "\n".join(lines)
+
+
+def add_annotation(
+    table: list[Candidate], formula: str, text: str,
+    author: str = "claude", field_name: str = "general", ann_type: str = "comment",
+) -> list[Candidate]:
+    """Append a structured annotation to a candidate and save."""
+    from datetime import datetime, timezone
+    c = _find_candidate(table, formula)
+    if c is None:
+        raise ValueError(f"Candidate '{formula}' not found")
+    c.annotations.append({
+        "author": author, "timestamp": datetime.now(timezone.utc).isoformat(),
+        "field": field_name, "text": text, "type": ann_type,
+    })
+    save_table(table)
+    return table
