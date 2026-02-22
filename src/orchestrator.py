@@ -800,3 +800,160 @@ def run_dft_phonon(
         c.stage_dft_phonon = "failed"
     save_table(table)
     return table
+
+
+# ---------------------------------------------------------------------------
+# Bootstrap — build table from existing pipeline outputs
+# ---------------------------------------------------------------------------
+
+def _load_json_map(path: Path, key: str = "formula",
+                   wrapper_key: Optional[str] = None) -> dict[str, dict]:
+    """Load a JSON file into a dict keyed by ``key``. Returns empty dict if missing."""
+    if not path.exists():
+        return {}
+    with open(path) as f:
+        data = json.load(f)
+    if wrapper_key:
+        data = data.get(wrapper_key, [])
+    return {e[key]: e for e in data}
+
+
+def init_table_from_existing() -> list[Candidate]:
+    """Bootstrap candidates_table.json from all existing pipeline JSON files."""
+    data_dir = PROJECT_ROOT / "data"
+    ml_dir = data_dir / "ml_predictions"
+
+    with open(ml_dir / "screening_all.json") as f:
+        screening = json.load(f)
+
+    ensemble_map = _load_json_map(ml_dir / "ensemble_tc_predictions.json")
+    hull_map = _load_json_map(ml_dir / "convex_hull_analysis.json")
+    novelty_map = _load_json_map(
+        data_dir / "reference_databases" / "novelty_report.json",
+        wrapper_key="candidates")
+    dft_map = _load_json_map(data_dir / "dft_results" / "dft_results.json")
+
+    # 3. Build candidate table
+    table: list[Candidate] = []
+    for i, s in enumerate(screening):
+        formula = s["formula"]
+        proto = s.get("prototype", "unknown")
+        cid = f"{proto}_{formula}_{i:03d}"
+
+        # Find CIF path
+        cif_glob = list((data_dir / "candidates" / "raw").glob(f"*_{formula}.cif"))
+        cif_path = str(cif_glob[0].relative_to(PROJECT_ROOT)) if cif_glob else ""
+
+        c = Candidate(
+            id=cid, formula=formula, prototype=proto,
+            species_map=s.get("species_map", {}), cif_path=cif_path,
+        )
+
+        # M3GNet results
+        if s.get("e_per_atom") is not None:
+            c.m3gnet_energy_per_atom = s["e_per_atom"]
+            c.stage_m3gnet = "completed"
+            # Check for relaxed CIF
+            relaxed = data_dir / "candidates" / "relaxed" / f"{formula}_relaxed.cif"
+            shortlisted = list((ml_dir / "shortlisted").glob(f"*_{formula}.cif"))
+            if relaxed.exists():
+                c.relaxed_cif_path = str(relaxed.relative_to(PROJECT_ROOT))
+            elif shortlisted:
+                c.relaxed_cif_path = str(shortlisted[0].relative_to(PROJECT_ROOT))
+
+        # MEGNet results
+        if s.get("eform_per_atom") is not None:
+            c.megnet_eform = s["eform_per_atom"]
+            c.stage_megnet = "completed"
+        if s.get("bandgap_ev") is not None:
+            c.megnet_bandgap = s["bandgap_ev"]
+            if c.stage_megnet != "completed":
+                c.stage_megnet = "completed"
+
+        # Single-model BETE-NET (from screening_all)
+        if s.get("predicted_tc") is not None:
+            c.tc_mean = s["predicted_tc"]
+            c.lambda_mean = s.get("predicted_lambda")
+            c.omega_log_mean = s.get("predicted_omega_log")
+            c.stage_betenet = "completed"
+
+        # Override with ensemble stats if available
+        ens = ensemble_map.get(formula)
+        if ens:
+            c.tc_mean = ens["tc_mean"]
+            c.tc_std = ens.get("tc_std")
+            c.lambda_mean = ens.get("lambda_mean")
+            c.lambda_std = ens.get("lambda_std")
+            c.omega_log_mean = ens.get("omega_log_mean")
+            c.tc_rel_uncertainty = ens.get("tc_rel_uncertainty")
+            c.stage_betenet = "completed"
+
+        # Convex hull stability
+        hull = hull_map.get(formula)
+        if hull:
+            c.e_above_hull_ev = hull.get("e_above_hull")
+            c.is_stable_mp = (c.e_above_hull_ev is not None and c.e_above_hull_ev < 0.05)
+            c.stage_stability = "completed"
+
+        # Novelty
+        nov = novelty_map.get(formula)
+        if nov:
+            c.is_novel = nov.get("is_novel")
+            c.max_known_tc_k = nov.get("max_known_tc_K")
+            c.db_matches = [
+                f"{m['database']}:{m.get('entry_id', '')} Tc={m.get('tc_K')}K"
+                for m in nov.get("matches", [])[:10]
+            ]
+            c.stage_novelty = "completed"
+
+        # DFT results
+        dft_entry = dft_map.get(formula)
+        if dft_entry and dft_entry.get("status") == "completed":
+            c.dft_dir = f"data/dft_results/{formula}"
+            c.dft_is_metallic = dft_entry.get("is_metallic")
+            c.dft_band_gap_ev = dft_entry.get("band_gap_eV", dft_entry.get("band_gap"))
+            c.dft_fermi_energy_ev = dft_entry.get("fermi_energy_eV", dft_entry.get("fermi_energy"))
+            c.dft_relaxed_energy_ry = dft_entry.get("relaxed_energy_Ry")
+            c.dft_has_imaginary = dft_entry.get("has_imaginary_modes")
+            freqs = dft_entry.get("phonon_frequencies_cm1")
+            if freqs:
+                c.dft_phonon_freqs_cm1 = freqs
+            c.stage_dft_relax = "completed"
+            c.stage_dft_scf = "completed"
+            if dft_entry.get("bands_converged"):
+                c.stage_dft_bands = "completed"
+            if dft_entry.get("phonon_converged"):
+                c.stage_dft_phonon = "completed"
+
+        # Infer skipped stages from screening results
+        passed = s.get("passed_all", False)
+        if c.stage_m3gnet == "pending" and s.get("e_per_atom") is None:
+            c.stage_m3gnet = "failed"
+            for st in ("stage_megnet", "stage_betenet", "stage_plausibility"):
+                setattr(c, st, "skipped")
+        elif not passed and c.stage_betenet == "pending":
+            if c.megnet_eform is not None and c.megnet_eform > 0.1:
+                c.stage_betenet = "skipped"
+                c.stage_plausibility = "skipped"
+            elif c.megnet_bandgap is not None and c.megnet_bandgap > 0.5:
+                c.stage_betenet = "skipped"
+                c.stage_plausibility = "skipped"
+
+        # Mark plausibility completed for all that have betenet done
+        if c.stage_betenet == "completed" and c.stage_plausibility == "pending":
+            c.stage_plausibility = "completed"
+
+        table.append(c)
+
+    save_table(table)
+    log.info("Bootstrapped %d candidates from existing data", len(table))
+
+    # Verify key entries
+    for check_formula in ("MgB2", "LaN2"):
+        c = _find_candidate(table, check_formula)
+        if c:
+            log.info("  %s: stages m3gnet=%s megnet=%s betenet=%s dft_relax=%s",
+                     check_formula, c.stage_m3gnet, c.stage_megnet,
+                     c.stage_betenet, c.stage_dft_relax)
+
+    return table
