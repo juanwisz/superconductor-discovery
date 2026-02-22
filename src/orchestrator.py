@@ -141,3 +141,132 @@ def _find_candidate(table: list[Candidate], formula: str) -> Optional[Candidate]
         if c.formula == formula:
             return c
     return None
+
+
+# ---------------------------------------------------------------------------
+# Constants for scoring / plausibility
+# ---------------------------------------------------------------------------
+
+REFERENCE_DATABASES: list[dict[str, str]] = [
+    {"name": "JARVIS-SuperCon-3D", "path": "data/reference_databases/jarvis_supercon_3d.json"},
+    {"name": "SuperCon2-NIMS", "path": "data/reference_databases/supercon2.csv"},
+    {"name": "3DSC", "path": "data/reference_databases/3DSC_MP.csv"},
+    {"name": "Materials-Project", "path": "data/reference_databases/materials_project.json"},
+]
+
+FAMILY_TC_RANGES: dict[str, tuple[float, float]] = {
+    "A15": (6, 23), "MgB2": (5, 39), "NaCl": (5, 18),
+    "ThCr2Si2": (2, 56), "BCC": (0.5, 9.3),
+    "Laves_C15": (1, 10), "Heusler_L21": (0.5, 5),
+}
+
+MAGNETIC_ELEMENTS = frozenset({"Cr", "Mn", "Fe", "Co", "Ni"})
+
+
+# ---------------------------------------------------------------------------
+# Confidence scoring
+# ---------------------------------------------------------------------------
+
+def score_confidence(c: Candidate) -> tuple[ConfidenceTier, list[str], float]:
+    """Score a single candidate's confidence tier.
+
+    Returns:
+        (tier, reasons, numeric_score).
+    """
+    reasons: list[str] = []
+    score = 50.0
+
+    # Known superconductor → validation benchmark, not discovery
+    if c.is_novel is False and c.max_known_tc_k and c.max_known_tc_k > 5:
+        reasons.append(f"known SC: Tc={c.max_known_tc_k:.1f}K")
+        return "validation", reasons, 0.0
+
+    if c.is_novel:
+        score += 20
+
+    if c.e_above_hull_ev is not None:
+        if c.e_above_hull_ev == 0:
+            score += 15
+        elif c.e_above_hull_ev < 0.05:
+            score += 10
+        elif c.e_above_hull_ev > 0.2:
+            reasons.append(f"high e_hull={c.e_above_hull_ev:.3f}")
+            score -= 30
+
+    if c.prototype in ("ThCr2Si2", "Heusler_L21"):
+        reasons.append(f"{c.prototype}: likely non-BCS, Allen-Dynes invalid")
+        score -= 25
+
+    if c.lambda_mean is not None and c.lambda_mean > 3.0:
+        reasons.append(f"unphysical lambda={c.lambda_mean:.1f}")
+        score -= 20
+    elif c.lambda_mean is not None and c.lambda_mean > 2.0:
+        reasons.append(f"high lambda={c.lambda_mean:.1f}")
+        score -= 10
+
+    if c.tc_rel_uncertainty is not None and c.tc_rel_uncertainty > 1.0:
+        reasons.append(f"unreliable: rel_unc={c.tc_rel_uncertainty:.0%}")
+        score -= 15
+
+    elements = set(c.species_map.values())
+    mag_overlap = elements & MAGNETIC_ELEMENTS
+    if mag_overlap:
+        reasons.append(f"magnetic: {mag_overlap}")
+        score -= 20
+
+    if c.tc_mean and c.prototype in FAMILY_TC_RANGES:
+        _, hi = FAMILY_TC_RANGES[c.prototype]
+        if c.tc_mean > hi * 1.5:
+            reasons.append(f"Tc={c.tc_mean:.0f}K exceeds {c.prototype} range (~{hi}K)")
+            score -= 15
+
+    if score >= 60:
+        tier: ConfidenceTier = "high"
+    elif score >= 35:
+        tier = "medium"
+    else:
+        tier = "low"
+    return tier, reasons, max(0.0, score)
+
+
+def _recommend_action(c: Candidate) -> str:
+    """Determine next recommended action for a candidate."""
+    stages = [
+        ("stage_novelty", "run_novelty"), ("stage_stability", "run_stability"),
+        ("stage_m3gnet", "run_m3gnet"), ("stage_megnet", "run_megnet"),
+        ("stage_betenet", "run_betenet"), ("stage_plausibility", "run_plausibility"),
+        ("stage_dft_relax", "run_dft_relax"), ("stage_dft_scf", "run_dft_scf"),
+        ("stage_dft_bands", "run_dft_bands"), ("stage_dft_phonon", "run_dft_phonon"),
+    ]
+    for attr, action in stages:
+        status = getattr(c, attr)
+        if status == "pending":
+            return action
+        if status in ("failed", "skipped"):
+            return "done"
+    return "done"
+
+
+def score_all(table: list[Candidate]) -> list[Candidate]:
+    """Score every candidate, update confidence fields, and save to disk."""
+    for c in table:
+        tier, reasons, score = score_confidence(c)
+        c.confidence = tier
+        c.confidence_reasons = reasons
+        c.priority_score = score
+        c.recommended_action = _recommend_action(c)
+    save_table(table)
+    return table
+
+
+def get_dft_queue(table: list[Candidate]) -> list[Candidate]:
+    """Candidates ready for DFT, sorted by priority (highest first).
+
+    Excludes disqualified, validation, low-confidence, and unscored candidates.
+    Only includes those with all ML stages completed.
+    """
+    ready = [c for c in table
+             if c.confidence in ("high", "medium")
+             and c.stage_plausibility == "completed"
+             and c.stage_dft_relax not in ("completed", "running")]
+    return sorted(ready, key=lambda c: c.priority_score, reverse=True)
