@@ -675,3 +675,128 @@ def run_plausibility(table: list[Candidate]) -> list[Candidate]:
     log.info("Plausibility: %d checked, %d with flags",
              len(pending), sum(1 for c in pending if c.plausibility_flags))
     return table
+
+
+# ---------------------------------------------------------------------------
+# Stage runners — DFT (single-candidate, Claude decides)
+# ---------------------------------------------------------------------------
+
+def _dft_setup(table: list[Candidate], formula: str, prereq_stage: str,
+               target_stage: str, pseudo_dir: str = "data/pseudopotentials"):
+    """Common DFT runner setup: find candidate, validate prereqs, resolve paths."""
+    dft_mod = __import__("src.03_dft_validation", fromlist=["_"])
+    c = _find_candidate(table, formula)
+    if c is None:
+        raise ValueError(f"Candidate '{formula}' not in table")
+    if getattr(c, prereq_stage) != "completed":
+        raise ValueError(f"{formula}: {prereq_stage} not completed")
+    setattr(c, target_stage, "running")
+    save_table(table)
+    calc_dir = PROJECT_ROOT / "data" / "dft_results" / formula
+    calc_dir.mkdir(parents=True, exist_ok=True)
+    pp = Path(pseudo_dir) if Path(pseudo_dir).is_absolute() else PROJECT_ROOT / pseudo_dir
+    return c, dft_mod, calc_dir, pp, dft_mod.discover_pseudopotentials(pp)
+
+
+def _dft_get_relaxed(c: Candidate, dft_mod, calc_dir: Path):
+    """Get relaxed structure from relax.out or fall back to CIF."""
+    from pymatgen.core import Structure
+    relax_out = calc_dir / "relax.out"
+    if relax_out.exists():
+        s = dft_mod.parse_relaxed_structure(relax_out.read_text(), calc_dir)
+        if s is not None:
+            return s
+    return Structure.from_file(str(PROJECT_ROOT / (c.relaxed_cif_path or c.cif_path)))
+
+
+def run_dft_relax(
+    table: list[Candidate], formula: str,
+    qe_bin: str = "pw.x", pseudo_dir: str = "data/pseudopotentials", ncores: int = 8,
+) -> list[Candidate]:
+    """Stage 6: QE vc-relax. Preserves tmp/pwscf.save/ for SCF reuse."""
+    from pymatgen.core import Structure
+    c, dft, calc_dir, pp, pm = _dft_setup(
+        table, formula, "stage_plausibility", "stage_dft_relax", pseudo_dir)
+    c.dft_dir = f"data/dft_results/{formula}"
+    cif = PROJECT_ROOT / (c.relaxed_cif_path or c.cif_path)
+    struct = Structure.from_file(str(cif))
+    try:
+        inp = dft.generate_relax_input(struct, pp, pm)
+        ok, out = dft.run_qe_calculation(inp, calc_dir, "relax.in", qe_bin, ncores, timeout=7200)
+        if ok:
+            c.dft_relaxed_energy_ry = dft.parse_relax_output(out).get("final_energy")
+            c.stage_dft_relax = "completed"
+        else:
+            c.stage_dft_relax = "failed"
+            for s in ("stage_dft_scf", "stage_dft_bands", "stage_dft_phonon"):
+                setattr(c, s, "skipped")
+    except Exception as e:
+        log.error("DFT relax failed for %s: %s", formula, e)
+        c.stage_dft_relax = "failed"
+    save_table(table)
+    return table
+
+
+def run_dft_scf(
+    table: list[Candidate], formula: str,
+    qe_bin: str = "pw.x", pseudo_dir: str = "data/pseudopotentials", ncores: int = 8,
+) -> list[Candidate]:
+    """Stage 7: QE SCF on relaxed structure. Reuses tmp/ from relax."""
+    c, dft, calc_dir, pp, pm = _dft_setup(
+        table, formula, "stage_dft_relax", "stage_dft_scf", pseudo_dir)
+    relaxed = _dft_get_relaxed(c, dft, calc_dir)
+    try:
+        inp = dft.generate_scf_input(relaxed, pp, pm)
+        ok, _ = dft.run_qe_calculation(inp, calc_dir, "scf.in", qe_bin, ncores, timeout=3600)
+        c.stage_dft_scf = "completed" if ok else "failed"
+    except Exception as e:
+        log.error("DFT SCF failed for %s: %s", formula, e)
+        c.stage_dft_scf = "failed"
+    save_table(table)
+    return table
+
+
+def run_dft_bands(
+    table: list[Candidate], formula: str,
+    qe_bin: str = "pw.x", pseudo_dir: str = "data/pseudopotentials", ncores: int = 8,
+) -> list[Candidate]:
+    """Stage 8: QE bands calculation. Determines metallicity."""
+    c, dft, calc_dir, pp, pm = _dft_setup(
+        table, formula, "stage_dft_scf", "stage_dft_bands", pseudo_dir)
+    relaxed = _dft_get_relaxed(c, dft, calc_dir)
+    try:
+        inp = dft.generate_bands_input(relaxed, pp, pm)
+        ok, out = dft.run_qe_calculation(inp, calc_dir, "bands.in", qe_bin, ncores, timeout=3600)
+        if ok:
+            parsed = dft.parse_bands_output(out)
+            c.dft_is_metallic = parsed.get("is_metallic")
+            c.dft_band_gap_ev = parsed.get("band_gap")
+            c.dft_fermi_energy_ev = parsed.get("fermi_energy")
+        c.stage_dft_bands = "completed" if ok else "failed"
+    except Exception as e:
+        log.error("DFT bands failed for %s: %s", formula, e)
+        c.stage_dft_bands = "failed"
+    save_table(table)
+    return table
+
+
+def run_dft_phonon(
+    table: list[Candidate], formula: str,
+    ph_bin: str = "ph.x", ncores: int = 8, qgrid: tuple[int, int, int] = (2, 2, 2),
+) -> list[Candidate]:
+    """Stage 9: DFPT phonon calculation. Checks dynamic stability."""
+    c, dft, calc_dir, _, _ = _dft_setup(
+        table, formula, "stage_dft_scf", "stage_dft_phonon")
+    try:
+        ok, _ = dft.run_phonon_calculation(
+            calc_dir, ph_bin, ncores, nq1=qgrid[0], nq2=qgrid[1], nq3=qgrid[2])
+        if ok:
+            parsed = dft.parse_phonon_output(calc_dir)
+            c.dft_phonon_freqs_cm1 = parsed.get("all_freqs")
+            c.dft_has_imaginary = parsed.get("has_imaginary")
+        c.stage_dft_phonon = "completed" if ok else "failed"
+    except Exception as e:
+        log.error("DFT phonon failed for %s: %s", formula, e)
+        c.stage_dft_phonon = "failed"
+    save_table(table)
+    return table
