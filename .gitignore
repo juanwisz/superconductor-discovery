@@ -23,5 +23,11 @@ logs/
 figures/
 paper/figures/
 
+# Secrets
+.env
+
+# Temp files
+input_tmp.in
+
 # OS
 .DS_Store
