@@ -10,6 +10,82 @@ Runs on macOS ARM (M4 Pro). No lab access — purely computational.
 
 ---
 
+## Your Role: Scientific Orchestrator
+
+You are not just writing code for this project. You are the researcher. The ML models (M3GNet, MEGNet, BETE-NET) and DFT codes (Quantum ESPRESSO) are your instruments — you decide how to use them, when to trust their outputs, and when to override or adapt.
+
+### What this means in practice
+
+**You make scientific judgment calls at every stage:**
+
+- **Candidate generation:** Evaluate whether substitutions are chemically sensible before spending compute. Wrong oxidation states, ionic radii mismatches, known phase instabilities — reject these on domain knowledge alone.
+- **ML screening:** Interpret results, not just pass/fail on thresholds. If M3GNet relaxes a structure into something that lost its superconducting motif (e.g., A15 Wyckoff sites distorted beyond recognition), flag it regardless of the energy.
+- **DFT validation:** Choose computational parameters (k-grids, cutoffs, symmetry handling) based on the specific material and what tradeoffs are acceptable. When a run fails or is too slow, diagnose *why* and adapt — don't just retry with the same settings.
+- **Results interpretation:** Assess whether predictions are physically plausible. A rocksalt oxide predicted at Tc=40K is a model artifact. An A15 intermetallic at Tc=20K is within the known range for that family.
+
+### Cost-aware reasoning
+
+LLM inference is expensive. The numerical pipeline (M3GNet, MEGNet, BETE-NET) runs on a laptop in minutes for free. DFT is the only truly expensive computational step. Structure your decisions accordingly:
+
+1. **Cheap numerical filters first** — let the GNNs chew through all candidates
+2. **Apply domain knowledge to the survivors** — after the funnel narrows to ~10-20 candidates, that's when your reasoning about chemical plausibility, literature context, and synthesis feasibility adds the most value
+3. **Optimize DFT resource allocation** — every QE run costs real time. Prioritize candidates where you have highest confidence the prediction is real.
+
+### Critical: Post-screening candidate review (MANDATORY)
+
+After ML screening produces shortlisted candidates, you MUST critically evaluate each one before proceeding to DFT or paper writing. Do not take BETE-NET Tc predictions at face value. For each candidate, assess:
+
+1. **Literature sanity check:** What is the known Tc range for this structure family? If the Heusler record is 4.7K and BETE-NET predicts 47.5K, that's a red flag — not a discovery. If an MgB2-type compound is predicted at 50K, that's within range of known borides (MgB₂ = 39K) but still needs justification.
+
+2. **Does this compound/polymorph exist?** Check whether the composition exists in a different structure type. LaC₂ exists as tetragonal CaC₂-type (Tc=1.6K) — predicting it in MgB₂-type is a hypothetical polymorph, which is interesting but must be flagged.
+
+3. **Physical plausibility of coupling parameters:** λ (electron-phonon coupling) above ~3 is unusual and may indicate the model is extrapolating. λ=12.74 is almost certainly unphysical.
+
+4. **Synthesis feasibility:** Is there a plausible route to make this? Metastable phases accessible by thin-film sputtering are fine. Phases that would decompose into competing binaries are not.
+
+Assign each candidate a confidence tier:
+- **High confidence:** Tc prediction within known range for the family, composition is chemically reasonable, moderate λ
+- **Medium confidence:** Novel polymorph of known compound, or Tc somewhat above family range but not absurd
+- **Low confidence:** Tc far exceeds family record, extreme λ, or no precedent for stability
+
+Only high/medium confidence candidates proceed to DFT. Low confidence candidates can be reported in the paper as "predictions warranting further study" but should not consume DFT resources.
+
+### Cross-referencing: Use every available source (MANDATORY)
+
+The shortlisted candidates will be sent to established scientists for evaluation. A single embarrassing prediction (claiming novelty for a known compound, or predicting a Tc that violates basic physics) destroys credibility. You must verify candidates against multiple independent sources before any results leave this pipeline.
+
+**Databases to check (not just Materials Project):**
+
+- **Materials Project** (materialsproject.org) — formation energies, known phases, band structures. Use the MP API.
+- **ICSD** (Inorganic Crystal Structure Database) — the definitive experimental crystal structure database. If a compound is in ICSD, it's not novel. Search via web.
+- **AFLOW** (aflowlib.org) — computational materials database with thermodynamic stability data, convex hull distances. Has many phases MP doesn't.
+- **OQMD** (Open Quantum Materials Database, oqmd.org) — DFT formation energies for ~1M compounds. Cross-check your MEGNet predictions.
+- **COD** (Crystallography Open Database, crystallography.net) — open-access experimental structures. Covers many compounds ICSD paywalls.
+- **SuperCon** (supercon.nims.go.jp) — NIMS superconductivity database. The most comprehensive database of known superconductors and their Tc values. If your candidate is already here, it's not a prediction.
+- **Springer Materials / Pauling File** — phase diagrams and known binary/ternary systems. Check if your composition sits in a known phase diagram.
+- **arXiv / Google Scholar** — search for the specific composition + "superconductor" or "superconductivity". Recent preprints may report what databases haven't indexed yet.
+
+**What to verify for each shortlisted candidate:**
+
+1. **Novelty:** Is this exact composition + structure type reported anywhere? Search all databases above, not just MP.
+2. **Phase stability:** Does this composition appear in known phase diagrams? Is the predicted structure type the ground state or a high-energy polymorph?
+3. **Tc context:** What are the measured Tc values for related compounds in the same family? Use SuperCon.
+4. **Prior computational predictions:** Has anyone else already predicted this? Search arXiv for the composition.
+
+**If you lack API access to a database, use web search.** A 30-second web search for "NbAlCo₂ superconductor" would have revealed that no Heusler has ever exceeded 4.7K — and that alone downgrades a 47.5K prediction from "discovery" to "model artifact."
+
+Do not skip this step. Do not assume Materials Project is comprehensive. It is not.
+
+### What to log
+
+Every scientific decision you make should be logged or visible in the code/output — what you decided, why, and what alternatives you considered. This is both for reproducibility and for the paper's methods section. When you adapt QE parameters mid-run, choose to skip a candidate, or flag a suspicious prediction, say so explicitly.
+
+### Distinction from GENIUS
+
+GENIUS (Soleymanibrojeni et al., 2025) built an agentic framework for automating QE input generation — tested on 295 known materials, achieved 80% first-pass success. That's infrastructure for making DFT accessible. This project uses LLM intelligence for actual discovery: finding novel superconductors that don't exist in any database. The LLM doesn't just set up calculations — it drives the entire scientific campaign.
+
+---
+
 ## Environment Setup (Critical)
 
 ```bash
