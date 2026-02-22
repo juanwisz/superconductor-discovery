@@ -543,3 +543,135 @@ def run_megnet(table: list[Candidate]) -> list[Candidate]:
     save_table(table)
     log.info("MEGNet: %d screened", len(pending))
     return table
+
+
+def run_betenet(table: list[Candidate]) -> list[Candidate]:
+    """Stage 4: BETE-NET CSO ensemble Tc prediction.
+
+    Runs full 50-model ensemble. Candidates with tc_mean < 5K skip plausibility.
+    Flags lambda > 3 and relative uncertainty > 100%.
+    """
+    from pymatgen.core import Structure
+    from src.run_pipeline import _load_betenet_ensemble, _predict_tc_single
+
+    import copy
+    import numpy as np
+
+    pending = [c for c in table if c.stage_betenet == "pending"
+               and c.stage_megnet == "completed"]
+    if not pending:
+        log.info("BETE-NET: no pending candidates")
+        return table
+
+    log.info("BETE-NET Tc prediction: %d candidates", len(pending))
+    models = _load_betenet_ensemble()
+    log.info("  Loaded %d ensemble models", len(models))
+
+    for i, c in enumerate(pending):
+        if i % 20 == 0:
+            log.info("  BETE-NET: %d/%d", i, len(pending))
+        cif = PROJECT_ROOT / (c.relaxed_cif_path or c.cif_path)
+        struct = Structure.from_file(str(cif))
+
+        # Run full ensemble for per-model statistics
+        from src.run_pipeline import (
+            _load_betenet_modules, _alpha2f_to_tc, FREQ_BINS_MEV,
+        )
+        _load_betenet_modules()
+        from src.run_pipeline import _betenet_data_mod
+        from pymatgen.io.ase import AseAtomsAdaptor
+        import torch
+
+        atoms = AseAtomsAdaptor.get_atoms(struct)
+
+        class _Entry:
+            def __init__(self, a):
+                self.structure = a
+                self.target = np.zeros(len(FREQ_BINS_MEV))
+
+        try:
+            data = _betenet_data_mod.build_data(
+                _Entry(atoms), r_max=4.0, embed_ph_dos=False, embed_e_dos=False)
+            if data.batch is None:
+                data.batch = torch.zeros(data.x.shape[0], dtype=torch.long)
+        except Exception:
+            c.stage_betenet = "failed"
+            c.stage_plausibility = "skipped"
+            continue
+
+        tc_values, lam_values, wlog_values = [], [], []
+        with torch.no_grad():
+            for model in models:
+                try:
+                    data_copy = copy.deepcopy(data)
+                    out = model(data_copy).squeeze().numpy()
+                    result = _alpha2f_to_tc(out)
+                    tc_values.append(result["tc_K"])
+                    lam_values.append(result["lambda"])
+                    wlog_values.append(result["omega_log_K"])
+                except Exception:
+                    pass
+
+        if not tc_values:
+            c.stage_betenet = "failed"
+            c.stage_plausibility = "skipped"
+            continue
+
+        c.tc_mean = float(np.mean(tc_values))
+        c.tc_std = float(np.std(tc_values))
+        c.lambda_mean = float(np.mean(lam_values))
+        c.lambda_std = float(np.std(lam_values))
+        c.omega_log_mean = float(np.mean(wlog_values))
+        c.tc_rel_uncertainty = c.tc_std / c.tc_mean if c.tc_mean > 0 else None
+        c.stage_betenet = "completed"
+
+        if c.tc_mean < 5.0:
+            c.stage_plausibility = "skipped"
+
+    save_table(table)
+    log.info("BETE-NET: %d completed", sum(1 for c in pending if c.stage_betenet == "completed"))
+    return table
+
+
+def run_plausibility(table: list[Candidate]) -> list[Candidate]:
+    """Stage 5: Domain-rule plausibility checks.
+
+    Flags: non-BCS families, unphysical lambda, magnetic elements,
+    Tc exceeding family record, high ensemble uncertainty.
+    """
+    pending = [c for c in table if c.stage_plausibility == "pending"
+               and c.stage_betenet == "completed"]
+    if not pending:
+        log.info("Plausibility: no pending candidates")
+        return table
+
+    for c in pending:
+        flags: list[str] = []
+
+        if c.prototype in ("ThCr2Si2", "Heusler_L21"):
+            flags.append(f"{c.prototype}: non-BCS family, Allen-Dynes may be invalid")
+
+        if c.lambda_mean is not None and c.lambda_mean > 3.0:
+            flags.append(f"lambda={c.lambda_mean:.1f} > 3 (likely unphysical)")
+
+        elements = set(c.species_map.values())
+        mag = elements & MAGNETIC_ELEMENTS
+        if mag:
+            flags.append(f"magnetic elements: {mag} (pair-breaking)")
+
+        if c.tc_mean and c.prototype in FAMILY_TC_RANGES:
+            lo, hi = FAMILY_TC_RANGES[c.prototype]
+            c.family_tc_range = f"{c.prototype}: {lo}-{hi}K"
+            if c.tc_mean > hi * 1.5:
+                flags.append(f"Tc={c.tc_mean:.0f}K >> family record ~{hi}K")
+
+        if c.tc_rel_uncertainty is not None and c.tc_rel_uncertainty > 1.0:
+            flags.append(f"ensemble rel. uncertainty {c.tc_rel_uncertainty:.0%}")
+
+        c.plausibility_flags = flags
+        c.stage_plausibility = "completed"
+
+    save_table(table)
+    log.info("Plausibility: %d checked, %d with flags",
+             len(pending), sum(1 for c in pending if c.plausibility_flags))
+    return table
