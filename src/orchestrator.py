@@ -382,3 +382,164 @@ def add_annotation(
     })
     save_table(table)
     return table
+
+
+# ---------------------------------------------------------------------------
+# Stage runners — ML pipeline (wrap existing functions)
+# ---------------------------------------------------------------------------
+
+def run_novelty_check(table: list[Candidate]) -> list[Candidate]:
+    """Stage 0: Check all pending candidates against reference databases.
+
+    Known superconductors are tagged ``confidence="validation"`` but NOT skipped.
+    """
+    from src.check_novelty import check_novelty
+
+    pending = [c for c in table if c.stage_novelty == "pending"]
+    if not pending:
+        log.info("Novelty: no pending candidates")
+        return table
+
+    log.info("Novelty check: %d candidates", len(pending))
+    reports = check_novelty([c.formula for c in pending])
+    report_map = {r.formula: r for r in reports}
+
+    for c in pending:
+        r = report_map.get(c.formula)
+        if r is None:
+            c.stage_novelty = "failed"
+            continue
+        c.is_novel = r.is_novel
+        c.max_known_tc_k = r.max_known_tc
+        c.db_matches = [
+            f"{m.database}:{m.entry_id} Tc={m.tc_k}K" for m in r.matches[:10]
+        ]
+        c.stage_novelty = "completed"
+
+    save_table(table)
+    log.info("Novelty: %d novel, %d known",
+             sum(1 for c in pending if c.is_novel),
+             sum(1 for c in pending if c.is_novel is False))
+    return table
+
+
+def run_stability_check(table: list[Candidate]) -> list[Candidate]:
+    """Stage 1: Convex hull stability from cached data.
+
+    Reads ``data/ml_predictions/convex_hull_analysis.json``.
+    Candidates with e_above_hull > 0.2 eV/atom skip all ML stages.
+    """
+    hull_path = PROJECT_ROOT / "data" / "ml_predictions" / "convex_hull_analysis.json"
+    if not hull_path.exists():
+        log.warning("No convex_hull_analysis.json — skipping stability check")
+        return table
+
+    with open(hull_path) as f:
+        hull_map = {e["formula"]: e for e in json.load(f)}
+
+    pending = [c for c in table if c.stage_stability == "pending"
+               and c.stage_novelty == "completed"]
+    for c in pending:
+        entry = hull_map.get(c.formula)
+        if entry:
+            c.e_above_hull_ev = entry.get("e_above_hull")
+            c.is_stable_mp = (c.e_above_hull_ev is not None and c.e_above_hull_ev < 0.05)
+        c.stage_stability = "completed"
+        if c.e_above_hull_ev is not None and c.e_above_hull_ev > 0.2:
+            for s in ("stage_m3gnet", "stage_megnet", "stage_betenet", "stage_plausibility"):
+                setattr(c, s, "skipped")
+
+    save_table(table)
+    log.info("Stability: %d checked", len(pending))
+    return table
+
+
+def run_m3gnet(table: list[Candidate]) -> list[Candidate]:
+    """Stage 2: M3GNet relaxation. Saves relaxed CIFs."""
+    from pymatgen.core import Structure
+    from src.run_pipeline import relax_m3gnet
+
+    pending = [c for c in table if c.stage_m3gnet == "pending"
+               and c.stage_stability == "completed"]
+    if not pending:
+        log.info("M3GNet: no pending candidates")
+        return table
+
+    log.info("M3GNet relaxation: %d candidates", len(pending))
+    cand_dicts = []
+    for c in pending:
+        cif = PROJECT_ROOT / c.cif_path
+        if not cif.exists():
+            c.stage_m3gnet = "failed"
+            continue
+        struct = Structure.from_file(str(cif))
+        cand_dicts.append({"structure": struct, "formula": c.formula,
+                           "prototype": c.prototype, "species_map": c.species_map,
+                           "n_atoms": struct.num_sites, "_candidate": c})
+
+    relaxed = relax_m3gnet(cand_dicts)
+    relaxed_dir = PROJECT_ROOT / "data" / "candidates" / "relaxed"
+    relaxed_dir.mkdir(parents=True, exist_ok=True)
+
+    for d in relaxed:
+        c = d["_candidate"]
+        c.m3gnet_energy_per_atom = d["e_per_atom"]
+        cif_name = f"{c.formula}_relaxed.cif"
+        d["relaxed_structure"].to(filename=str(relaxed_dir / cif_name))
+        c.relaxed_cif_path = f"data/candidates/relaxed/{cif_name}"
+        c.stage_m3gnet = "completed"
+
+    for c in pending:
+        if c.stage_m3gnet == "pending":
+            c.stage_m3gnet = "failed"
+            for s in ("stage_megnet", "stage_betenet", "stage_plausibility"):
+                setattr(c, s, "skipped")
+
+    save_table(table)
+    log.info("M3GNet: %d/%d relaxed", len(relaxed), len(pending))
+    return table
+
+
+def run_megnet(table: list[Candidate]) -> list[Candidate]:
+    """Stage 3: MEGNet formation energy + band gap.
+
+    Candidates with eform > 0.1 or bandgap > 0.5 eV skip BETE-NET.
+    """
+    from pymatgen.core import Structure
+    from src.run_pipeline import screen_megnet_bandgap, screen_megnet_eform
+
+    pending = [c for c in table if c.stage_megnet == "pending"
+               and c.stage_m3gnet == "completed"]
+    if not pending:
+        log.info("MEGNet: no pending candidates")
+        return table
+
+    log.info("MEGNet screening: %d candidates", len(pending))
+    cand_dicts = []
+    for c in pending:
+        cif = PROJECT_ROOT / (c.relaxed_cif_path or c.cif_path)
+        struct = Structure.from_file(str(cif))
+        cand_dicts.append({"structure": struct, "relaxed_structure": struct,
+                           "formula": c.formula, "n_atoms": struct.num_sites,
+                           "_candidate": c})
+
+    # Get all results (high thresholds = no filtering)
+    eform_results = screen_megnet_eform(cand_dicts, threshold=999.0)
+    for d in eform_results:
+        d["_candidate"].megnet_eform = d.get("eform_per_atom")
+
+    gap_results = screen_megnet_bandgap(eform_results, max_gap=999.0)
+    for d in gap_results:
+        d["_candidate"].megnet_bandgap = d.get("bandgap_ev")
+
+    for c in pending:
+        c.stage_megnet = "completed"
+        skip = ((c.megnet_eform is not None and c.megnet_eform > 0.1)
+                or (c.megnet_bandgap is not None and c.megnet_bandgap > 0.5))
+        if skip:
+            c.stage_betenet = "skipped"
+            c.stage_plausibility = "skipped"
+
+    save_table(table)
+    log.info("MEGNet: %d screened", len(pending))
+    return table
