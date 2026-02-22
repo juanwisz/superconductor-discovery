@@ -1,12 +1,12 @@
 """End-to-end superconductor screening pipeline.
 
 Generates candidates from crystal prototypes via elemental substitution,
-then screens with M3GNet (relaxation), MEGNet (formation energy + band gap),
-and BETE-NET CSO ensemble (Tc prediction via Eliashberg spectral function).
+then screens with M3GNet (relaxation), MEGNet (formation energy), and
+BETE-NET CSO ensemble (Tc prediction via Eliashberg spectral function).
 
 Usage:
     cd superconductor && source .venv/bin/activate
-    MATGL_BACKEND=DGL python src/run_pipeline.py [--max-candidates 5000]
+    python src/run_pipeline.py [--max-candidates 5000]
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import os
 
 os.environ["MATGL_BACKEND"] = "DGL"
 
+import copy
 import itertools
 import json
 import logging
@@ -237,18 +238,34 @@ def screen_megnet_eform(
 def screen_megnet_bandgap(
     candidates: list[dict], max_gap: float = 0.5,
 ) -> list[dict]:
-    """Keep candidates with MEGNet-predicted band gap < max_gap eV (metals)."""
+    """Keep candidates with MEGNet-predicted band gap < max_gap eV (metals).
+
+    The MFI model requires an integer state_attr (fidelity index). We use 0 (PBE).
+    """
     log.info("Filter 3: MEGNet BandGap (%d candidates, max %.2f eV)...",
              len(candidates), max_gap)
     import matgl
+    from matgl.ext._pymatgen_dgl import Structure2Graph
+    from matgl.graph._compute_dgl import compute_pair_vector_and_distance
 
-    model = matgl.load_model("MEGNet-MP-2019.4.1-BandGap-mfi")
+    wrapper = matgl.load_model("MEGNet-MP-2019.4.1-BandGap-mfi")
+    model = wrapper.model
+    graph_converter = Structure2Graph(
+        element_types=model.element_types, cutoff=model.cutoff,
+    )
     passed: list[dict] = []
 
     for i, cand in enumerate(candidates):
         struct = cand.get("relaxed_structure", cand["structure"])
         try:
-            gap = float(model.predict_structure(struct))
+            g, lat, _ = graph_converter.get_graph(struct)
+            g.edata["pbc_offshift"] = torch.matmul(g.edata["pbc_offset"], lat[0])
+            g.ndata["pos"] = g.ndata["frac_coords"] @ lat[0]
+            _, bond_dist = compute_pair_vector_and_distance(g)
+            g.edata["edge_attr"] = model.bond_expansion(bond_dist)
+            state_attr = torch.tensor([0]).long()  # PBE fidelity index
+            result = model(g=g, state_attr=state_attr).detach()
+            gap = float(wrapper.transformer.inverse_transform(result))
             cand["bandgap_ev"] = gap
             if gap < max_gap:
                 passed.append(cand)
@@ -356,6 +373,9 @@ def _predict_tc_single(
 
     try:
         data = build_data(entry, r_max=4.0, embed_ph_dos=False, embed_e_dos=False)
+        # Single structure needs batch index for scatter_mean readout
+        if data.batch is None:
+            data.batch = torch.zeros(data.x.shape[0], dtype=torch.long)
     except Exception as e:
         log.debug("build_data failed: %s", e)
         return None
@@ -364,7 +384,9 @@ def _predict_tc_single(
     with torch.no_grad():
         for model in models:
             try:
-                out = model(data)
+                # Model mutates data.x in-place — must deepcopy each time
+                data_copy = copy.deepcopy(data)
+                out = model(data_copy)
                 predictions.append(out.squeeze().numpy())
             except Exception as e:
                 log.debug("BETE-NET forward failed: %s", e)
