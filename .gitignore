@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Data (large / generated)
+data/candidates/raw/*.cif
+data/candidates/shortlisted/
+data/ml_predictions/
+data/dft_results/
+data/pseudopotentials/
+
+# External deps (large, not ours)
+external/BETE-NET/CSO/*.pt
+external/BETE-NET/notebooks/
+external/q-e-qe-7.4/
+external/qe-*.tar.gz
+external/GENIUS/
+
+# Outputs
+logs/
+figures/
+paper/figures/
+
+# OS
+.DS_Store

@@ -1,0 +1,4258 @@
+[
+  {
+    "mp_id": "A15-Nb3Sn",
+    "formula": "Nb3Sn",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            5.29,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.29,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.29
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 5.29,
+        "b": 5.29,
+        "c": 5.29,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 148.035889
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Sn",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Sn",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Sn",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Sn",
+          "xyz": [
+            2.645,
+            2.645,
+            2.645
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            1.3225,
+            0.0,
+            2.645
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            3.9675000000000002,
+            0.0,
+            2.645
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.645,
+            1.3225,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.645,
+            3.9675000000000002,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.645,
+            1.3225
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.645,
+            3.9675000000000002
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 18.3,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-Nb3Ge",
+    "formula": "Nb3Ge",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            5.17,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.17,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.17
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 5.17,
+        "b": 5.17,
+        "c": 5.17,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 138.188413
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ge",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ge",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ge",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ge",
+          "xyz": [
+            2.585,
+            2.585,
+            2.585
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            1.2925,
+            0.0,
+            2.585
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            3.8775,
+            0.0,
+            2.585
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.585,
+            1.2925,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.585,
+            3.8775,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.585,
+            1.2925
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.585,
+            3.8775
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 23.2,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-Nb3Al",
+    "formula": "Nb3Al",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            5.19,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.19,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.19
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 5.19,
+        "b": 5.19,
+        "c": 5.19,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 139.79835900000003
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Al",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Al",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Al",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Al",
+          "xyz": [
+            2.595,
+            2.595,
+            2.595
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            1.2975,
+            0.0,
+            2.595
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            3.8925,
+            0.0,
+            2.595
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.595,
+            1.2975,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.595,
+            3.8925,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.595,
+            1.2975
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.595,
+            3.8925
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 18.8,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-V3Si",
+    "formula": "V3Si",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.72,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.72,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.72
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.72,
+        "b": 4.72,
+        "c": 4.72,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 105.15404799999999
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Si",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Si",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Si",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Si",
+          "xyz": [
+            2.36,
+            2.36,
+            2.36
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            1.18,
+            0.0,
+            2.36
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            3.54,
+            0.0,
+            2.36
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.36,
+            1.18,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.36,
+            3.54,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.36,
+            1.18
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.36,
+            3.54
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 17.1,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-V3Ga",
+    "formula": "V3Ga",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.82,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.82,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.82
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.82,
+        "b": 4.82,
+        "c": 4.82,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 111.98016800000002
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ga",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ga",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ga",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ga",
+          "xyz": [
+            2.41,
+            2.41,
+            2.41
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            1.205,
+            0.0,
+            2.41
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            3.615,
+            0.0,
+            2.41
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.41,
+            1.205,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.41,
+            3.615,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.41,
+            1.205
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.41,
+            3.615
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 16.8,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-Nb3Ga",
+    "formula": "Nb3Ga",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            5.17,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.17,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.17
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 5.17,
+        "b": 5.17,
+        "c": 5.17,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 138.188413
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ga",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ga",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ga",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ga",
+          "xyz": [
+            2.585,
+            2.585,
+            2.585
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            1.2925,
+            0.0,
+            2.585
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            3.8775,
+            0.0,
+            2.585
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.585,
+            1.2925,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.585,
+            3.8775,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.585,
+            1.2925
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.585,
+            3.8775
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 14.5,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-V3Ge",
+    "formula": "V3Ge",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.77,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.77,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.77
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.77,
+        "b": 4.77,
+        "c": 4.77,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 108.53133299999998
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ge",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ge",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ge",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ge",
+          "xyz": [
+            2.385,
+            2.385,
+            2.385
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            1.1925,
+            0.0,
+            2.385
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            3.5774999999999997,
+            0.0,
+            2.385
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.385,
+            1.1925,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.385,
+            3.5774999999999997,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.385,
+            1.1925
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.385,
+            3.5774999999999997
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 6.0,
+    "family": "A15"
+  },
+  {
+    "mp_id": "A15-Cr3Si",
+    "formula": "Cr3Si",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.56,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.56,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.56
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.56,
+        "b": 4.56,
+        "c": 4.56,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 94.81881599999998
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Si",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Si",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Si",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Si",
+          "xyz": [
+            2.28,
+            2.28,
+            2.28
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Cr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.25,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Cr",
+          "xyz": [
+            1.14,
+            0.0,
+            2.28
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Cr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.75,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Cr",
+          "xyz": [
+            3.42,
+            0.0,
+            2.28
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Cr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.25,
+            0.0
+          ],
+          "properties": {},
+          "label": "Cr",
+          "xyz": [
+            2.28,
+            1.14,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Cr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.75,
+            0.0
+          ],
+          "properties": {},
+          "label": "Cr",
+          "xyz": [
+            2.28,
+            3.42,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Cr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.25
+          ],
+          "properties": {},
+          "label": "Cr",
+          "xyz": [
+            0.0,
+            2.28,
+            1.14
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Cr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.75
+          ],
+          "properties": {},
+          "label": "Cr",
+          "xyz": [
+            0.0,
+            2.28,
+            3.42
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 223,
+    "tc_known": 0.0,
+    "family": "A15"
+  },
+  {
+    "mp_id": "MgB2-MgB2",
+    "formula": "MgB2",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            3.086,
+            0.0,
+            1.889630011084366e-16
+          ],
+          [
+            -1.5429999999999995,
+            2.6725543960787776,
+            1.889630011084366e-16
+          ],
+          [
+            0.0,
+            0.0,
+            3.524
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 3.086,
+        "b": 3.086,
+        "c": 3.524,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 29.064200100838057
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Mg",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Mg",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.3333333333333333,
+            0.6666666666666666,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            4.440892098500626e-16,
+            1.781702930719185,
+            1.7620000000000002
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            1.5430000000000001,
+            0.8908514653595925,
+            1.7620000000000002
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 3,
+    "space_group": 191,
+    "tc_known": 39.0,
+    "family": "MgB2-type"
+  },
+  {
+    "mp_id": "MgB2-AlB2",
+    "formula": "AlB2",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            3.006,
+            0.0,
+            1.8406441391184716e-16
+          ],
+          [
+            -1.5029999999999994,
+            2.6032723637760227,
+            1.8406441391184716e-16
+          ],
+          [
+            0.0,
+            0.0,
+            3.252
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 3.006,
+        "b": 3.006,
+        "c": 3.252,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 25.44832023136087
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Al",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Al",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.3333333333333333,
+            0.6666666666666666,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            2.220446049250313e-16,
+            1.735514909184015,
+            1.6260000000000001
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            1.5029999999999997,
+            0.8677574545920075,
+            1.6260000000000001
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 3,
+    "space_group": 191,
+    "tc_known": 0.0,
+    "family": "MgB2-type"
+  },
+  {
+    "mp_id": "MgB2-BeB2",
+    "formula": "BeB2",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            2.88,
+            0.0,
+            1.7634913907721887e-16
+          ],
+          [
+            -1.4399999999999997,
+            2.4941531628991833,
+            1.7634913907721887e-16
+          ],
+          [
+            0.0,
+            0.0,
+            3.28
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 2.88,
+        "b": 2.88,
+        "c": 3.28,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 23.560768438010843
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Be",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Be",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.3333333333333333,
+            0.6666666666666666,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            2.220446049250313e-16,
+            1.6627687752661222,
+            1.6400000000000001
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            1.44,
+            0.8313843876330611,
+            1.6400000000000001
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 3,
+    "space_group": 191,
+    "tc_known": 0.0,
+    "family": "MgB2-type"
+  },
+  {
+    "mp_id": "MgB2-CaB2",
+    "formula": "CaB2",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            3.15,
+            0.0,
+            1.9288187086570813e-16
+          ],
+          [
+            -1.5749999999999995,
+            2.727980021920982,
+            1.9288187086570813e-16
+          ],
+          [
+            0.0,
+            0.0,
+            3.62
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 3.15,
+        "b": 3.15,
+        "c": 3.62,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 119.99999999999999,
+        "volume": 31.107156189964954
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ca",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ca",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.3333333333333333,
+            0.6666666666666666,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            2.220446049250313e-16,
+            1.8186533479473213,
+            1.8100000000000003
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "B",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.6666666666666666,
+            0.3333333333333333,
+            0.5
+          ],
+          "properties": {},
+          "label": "B",
+          "xyz": [
+            1.5749999999999997,
+            0.9093266739736606,
+            1.8100000000000003
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 3,
+    "space_group": 191,
+    "tc_known": 0.0,
+    "family": "MgB2-type"
+  },
+  {
+    "mp_id": "B1-NbN",
+    "formula": "NbN",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.39,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.39,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.39
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.39,
+        "b": 4.39,
+        "c": 4.39,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 84.60451899999998
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.195,
+            2.195,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.195,
+            0.0,
+            2.195
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.195,
+            2.195
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.195,
+            2.195,
+            2.195
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            0.0,
+            2.195
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            2.195,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.195,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 16.0,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-NbC",
+    "formula": "NbC",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.47,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.47,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.47
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.47,
+        "b": 4.47,
+        "c": 4.47,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 89.31462299999998
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.235,
+            2.235,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            2.235,
+            0.0,
+            2.235
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            2.235,
+            2.235
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            2.235,
+            2.235,
+            2.235
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            0.0,
+            0.0,
+            2.235
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            0.0,
+            2.235,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            2.235,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 12.0,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-VN",
+    "formula": "VN",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.14,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.14,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.14
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.14,
+        "b": 4.14,
+        "c": 4.14,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 70.95794399999998
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.07,
+            2.07,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            2.07,
+            0.0,
+            2.07
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            2.07,
+            2.07
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.07,
+            2.07,
+            2.07
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            0.0,
+            2.07
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            2.07,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.07,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 8.5,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-TiN",
+    "formula": "TiN",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.24,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.24,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.24
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.24,
+        "b": 4.24,
+        "c": 4.24,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 76.22502400000002
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ti",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ti",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ti",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ti",
+          "xyz": [
+            2.12,
+            2.12,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ti",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ti",
+          "xyz": [
+            2.12,
+            0.0,
+            2.12
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ti",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ti",
+          "xyz": [
+            0.0,
+            2.12,
+            2.12
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.12,
+            2.12,
+            2.12
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            0.0,
+            2.12
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            2.12,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.12,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 5.6,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-ZrN",
+    "formula": "ZrN",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.58,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.58,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.58
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.58,
+        "b": 4.58,
+        "c": 4.58,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 96.07191200000001
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Zr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Zr",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Zr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Zr",
+          "xyz": [
+            2.29,
+            2.29,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Zr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Zr",
+          "xyz": [
+            2.29,
+            0.0,
+            2.29
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Zr",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Zr",
+          "xyz": [
+            0.0,
+            2.29,
+            2.29
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.29,
+            2.29,
+            2.29
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            0.0,
+            2.29
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            2.29,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.29,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 10.7,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-HfN",
+    "formula": "HfN",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.52,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.52,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.52
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.52,
+        "b": 4.52,
+        "c": 4.52,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 92.34540799999996
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Hf",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Hf",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Hf",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Hf",
+          "xyz": [
+            2.26,
+            2.26,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Hf",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Hf",
+          "xyz": [
+            2.26,
+            0.0,
+            2.26
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Hf",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Hf",
+          "xyz": [
+            0.0,
+            2.26,
+            2.26
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.26,
+            2.26,
+            2.26
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            0.0,
+            2.26
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            2.26,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.26,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 8.8,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-TaN",
+    "formula": "TaN",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.34,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.34,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.34
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.34,
+        "b": 4.34,
+        "c": 4.34,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 81.746504
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            2.17,
+            2.17,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            2.17,
+            0.0,
+            2.17
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            0.0,
+            2.17,
+            2.17
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.17,
+            2.17,
+            2.17
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            0.0,
+            2.17
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            0.0,
+            2.17,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "N",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "N",
+          "xyz": [
+            2.17,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 6.0,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-MoC",
+    "formula": "MoC",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.27,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.27,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.27
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.27,
+        "b": 4.27,
+        "c": 4.27,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 77.85448299999997
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Mo",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Mo",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Mo",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Mo",
+          "xyz": [
+            2.135,
+            2.135,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Mo",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Mo",
+          "xyz": [
+            2.135,
+            0.0,
+            2.135
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Mo",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Mo",
+          "xyz": [
+            0.0,
+            2.135,
+            2.135
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            2.135,
+            2.135,
+            2.135
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            0.0,
+            0.0,
+            2.135
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            0.0,
+            2.135,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            2.135,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 14.3,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "B1-TaC",
+    "formula": "TaC",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            4.46,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.46,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.46
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 4.46,
+        "b": 4.46,
+        "c": 4.46,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 88.716536
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            2.23,
+            2.23,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            2.23,
+            0.0,
+            2.23
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            0.0,
+            2.23,
+            2.23
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            2.23,
+            2.23,
+            2.23
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            0.0,
+            0.0,
+            2.23
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            0.0,
+            2.23,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "C",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "C",
+          "xyz": [
+            2.23,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 8,
+    "space_group": 225,
+    "tc_known": 10.3,
+    "family": "B1-rocksalt"
+  },
+  {
+    "mp_id": "BCC-Nb",
+    "formula": "Nb",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            3.3,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.3,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.3
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 3.3,
+        "b": 3.3,
+        "c": 3.3,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 35.937
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Nb",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Nb",
+          "xyz": [
+            1.65,
+            1.65,
+            1.65
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 2,
+    "space_group": 229,
+    "tc_known": 9.3,
+    "family": "BCC-elemental"
+  },
+  {
+    "mp_id": "BCC-V",
+    "formula": "V",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            3.03,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.03,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.03
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 3.03,
+        "b": 3.03,
+        "c": 3.03,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 27.818126999999997
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "V",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "V",
+          "xyz": [
+            1.515,
+            1.515,
+            1.515
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 2,
+    "space_group": 229,
+    "tc_known": 5.4,
+    "family": "BCC-elemental"
+  },
+  {
+    "mp_id": "BCC-Ta",
+    "formula": "Ta",
+    "structure": {
+      "@module": "pymatgen.core.structure",
+      "@class": "Structure",
+      "charge": 0.0,
+      "lattice": {
+        "matrix": [
+          [
+            3.3,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.3,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.3
+          ]
+        ],
+        "pbc": [
+          true,
+          true,
+          true
+        ],
+        "a": 3.3,
+        "b": 3.3,
+        "c": 3.3,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0,
+        "volume": 35.937
+      },
+      "properties": {},
+      "sites": [
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "species": [
+            {
+              "element": "Ta",
+              "occu": 1
+            }
+          ],
+          "abc": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "properties": {},
+          "label": "Ta",
+          "xyz": [
+            1.65,
+            1.65,
+            1.65
+          ]
+        }
+      ]
+    },
+    "e_above_hull": 0.0,
+    "band_gap": 0.0,
+    "n_sites": 2,
+    "space_group": 229,
+    "tc_known": 4.5,
+    "family": "BCC-elemental"
+  }
+]

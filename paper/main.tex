@@ -1,0 +1,161 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{xcolor}
+
+\title{AI-Accelerated Discovery of Novel Superconducting Materials\\via Computational Screening and DFT Validation}
+
+\author{Autonomous Research Agent}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a fully computational, AI-orchestrated workflow for the discovery of novel superconducting materials. Using a multi-stage screening pipeline combining machine-learned interatomic potentials (M3GNet), graph neural network property predictors (MEGNet), and the BETE-NET superconductivity predictor, we screen over [N] candidate structures generated via systematic elemental substitution on known superconductor structure types. Sequential filtering by formation energy, electronic metallicity, and predicted critical temperature ($T_c > \SI{5}{K}$) reduces the candidate pool to [M] novel compounds not present in the Materials Project or ICSD databases. Density functional theory validation using Quantum ESPRESSO confirms thermodynamic stability and metallic band structures for [K] of these candidates, establishing them as promising targets for experimental synthesis. Our highest-$T_c$ predictions include [TOP CANDIDATES], with ML-predicted $T_c$ values of [VALUES]. This work demonstrates the viability of autonomous, end-to-end computational pipelines for accelerating superconductor discovery.
+\end{abstract}
+
+\section{Introduction}
+
+The search for new superconducting materials remains one of the most active areas of condensed matter physics and materials science. Despite over a century of research since the discovery of superconductivity in mercury by Onnes in 1911, the identification of new superconductors has largely relied on serendipity and chemical intuition. The vast combinatorial space of possible compounds—estimated at $10^{10}$ ternary and higher-order compositions—far exceeds what can be explored through trial-and-error synthesis.
+
+Recent advances in machine learning (ML) for materials science have opened new pathways for systematic, high-throughput screening. Graph neural networks trained on density functional theory (DFT) databases can predict material properties—including superconducting critical temperatures—at a fraction of the computational cost of \textit{ab initio} calculations \citep{chen2022m3gnet, gibson2025betenet}.
+
+In this work, we deploy a fully autonomous, multi-stage screening pipeline that integrates:
+\begin{itemize}
+    \item \textbf{Candidate generation} via elemental substitution on known superconductor structure prototypes
+    \item \textbf{ML-based filtering} using M3GNet for structural relaxation and stability, MEGNet for electronic property prediction, and BETE-NET for $T_c$ estimation
+    \item \textbf{DFT validation} using Quantum ESPRESSO for structural relaxation, band structure, and density of states calculations
+\end{itemize}
+
+Our approach follows the methodology established by Gibson et al. \citep{gibson2025betenet}, who demonstrated that such a pipeline can reduce over 1.3 million candidates to 741 dynamically and thermodynamically stable compounds with DFT-confirmed $T_c > \SI{5}{K}$, with subsequent experimental confirmation of superconductivity in two previously unreported compounds.
+
+\section{Methods}
+
+\subsection{Candidate Generation}
+
+Seed structures were obtained from the Materials Project database \citep{materialsproject} using the following criteria:
+
+\textbf{Set 1 (light-element intermetallics):} Metallic compounds (band gap $< \SI{0.01}{eV}$) containing at least one light element (Li, Be, B, C, N, Na, Mg, Si, or Ge), with $\leq 12$ atoms per unit cell and energy above hull $E_{\text{hull}} < \SI{200}{meV/atom}$.
+
+\textbf{Set 2 (transition metal compounds):} Experimentally reported metallic compounds without light elements, with $\leq 12$ atoms per unit cell and $E_{\text{hull}} < \SI{100}{meV/atom}$.
+
+For each seed structure, we generated novel candidates by systematic elemental substitution at crystallographically distinct Wyckoff sites. Non-light-element sites were substituted with neighboring elements in the periodic table, following the substitution maps defined in our screening code. For Set 1, light elements were kept fixed to preserve strong electron-phonon coupling characteristics.
+
+\subsection{ML Screening Pipeline}
+
+The generated candidates were processed through a sequential filtering pipeline:
+
+\textbf{Filter 1 — Structural relaxation and thermodynamic stability:} All candidates were relaxed using the M3GNet universal potential \citep{chen2022m3gnet}. Structures with predicted formation energy $E_f > 0$ were removed as thermodynamically unstable.
+
+\textbf{Filter 2 — Electronic metallicity:} MEGNet-predicted band gaps were used to remove non-metallic candidates (band gap $> \SI{0.5}{eV}$). Only metals and semimetals were retained, as metallic character is a prerequisite for conventional (phonon-mediated) superconductivity.
+
+\textbf{Filter 3 — Superconducting $T_c$ prediction:} The BETE-NET model \citep{gibson2025betenet}, a bootstrapped ensemble of equivariant graph neural networks (e3NN), was used to predict the Eliashberg spectral function $\alpha^2 F(\omega)$ from crystal structure alone (CSO variant). Critical temperatures were derived via the Allen-Dynes equation. Candidates with $T_c \leq \SI{5}{K}$ were removed.
+
+\textbf{Filter 4 — Novelty check:} Remaining candidates were checked against the Materials Project database to ensure they represent genuinely novel predictions.
+
+\subsection{DFT Validation}
+
+Shortlisted candidates were validated using Quantum ESPRESSO \citep{qe2009, qe2017} with PBEsol exchange-correlation functional and SSSP efficiency pseudopotentials:
+
+\begin{enumerate}
+    \item \textbf{Variable-cell relaxation} (vc-relax) with plane-wave cutoff $E_{\text{cut}} = \SI{60}{Ry}$ and charge density cutoff $\SI{480}{Ry}$
+    \item \textbf{Self-consistent field} (SCF) calculation on the relaxed structure with increased k-point density
+    \item \textbf{Band structure} calculation along high-symmetry k-paths
+\end{enumerate}
+
+Validation criteria:
+\begin{itemize}
+    \item Formation energy within \SI{100}{meV/atom} of the convex hull
+    \item Metallic band structure (bands crossing the Fermi level)
+    \item Converged structural relaxation (forces $< \SI{e-4}{Ry/Bohr}$)
+\end{itemize}
+
+\section{Results}
+
+\subsection{Screening Funnel}
+
+[SCREENING FUNNEL DATA — to be filled with actual numbers]
+
+Figure~\ref{fig:funnel} shows the progressive reduction of the candidate pool through each screening stage.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/screening_funnel.pdf}
+    \caption{Screening funnel showing the number of candidates retained at each stage of the ML filtering pipeline.}
+    \label{fig:funnel}
+\end{figure}
+
+\subsection{Predicted Superconductor Candidates}
+
+[CANDIDATES TABLE — to be filled from candidates\_table.tex]
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/tc_distribution.pdf}
+    \caption{Distribution of ML-predicted critical temperatures for shortlisted candidates.}
+    \label{fig:tc_dist}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ef_vs_tc.pdf}
+    \caption{Formation energy versus predicted $T_c$ for all shortlisted candidates. Top candidates are labeled.}
+    \label{fig:ef_tc}
+\end{figure}
+
+\subsection{Element Distribution}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/element_frequency.pdf}
+    \caption{Frequency of elements appearing in the shortlisted superconductor candidates.}
+    \label{fig:elements}
+\end{figure}
+
+\subsection{DFT Validation Results}
+
+[DFT RESULTS — to be filled with actual calculation data]
+
+\section{Discussion}
+
+[DISCUSSION — to be written after results are available]
+
+\subsection{Comparison with Known Superconductors}
+
+\subsection{Limitations}
+
+Our approach has several limitations that should be acknowledged:
+\begin{itemize}
+    \item The BETE-NET $T_c$ predictions have a mean absolute error of \SI{0.87}{K} on the test set, but accuracy may degrade for compositions far from the training distribution
+    \item The Allen-Dynes equation provides an approximation to $T_c$ that becomes less accurate for strongly coupled superconductors ($\lambda > 1.5$)
+    \item Formation energy estimates from M3GNet are approximate; DFT validation is essential for confirming stability
+    \item Dynamic stability (absence of imaginary phonon modes) was not verified for all candidates due to computational cost
+    \item All predictions require experimental validation—synthesis and measurement of physical properties
+\end{itemize}
+
+\section{Conclusion}
+
+We have demonstrated a fully autonomous computational pipeline for superconductor discovery, from candidate generation through ML screening to DFT validation. Our workflow identified [N] novel candidate superconductors with ML-predicted $T_c > \SI{5}{K}$ and DFT-confirmed metallic band structures. These predictions provide concrete targets for experimental synthesis and characterization.
+
+\section*{Data Availability}
+
+All computational data, including candidate structures (CIF format), ML screening results, DFT input/output files, and analysis scripts are available in the project repository.
+
+\section*{Code Availability}
+
+The screening pipeline code is available at [REPOSITORY URL].
+
+\bibliographystyle{naturemag}
+\bibliography{references}
+
+\end{document}

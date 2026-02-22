@@ -1,0 +1,1942 @@
+[
+  {
+    "index": 0,
+    "formula": "Nb3Ge",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Sn->Ge",
+    "source_set": 2,
+    "cif_file": "candidate_00000_Nb3Ge.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 1,
+    "formula": "Nb3Pb",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Sn->Pb",
+    "source_set": 2,
+    "cif_file": "candidate_00001_Nb3Pb.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 2,
+    "formula": "Nb3In",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Sn->In",
+    "source_set": 2,
+    "cif_file": "candidate_00002_Nb3In.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 3,
+    "formula": "V3Sn",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Nb->V",
+    "source_set": 2,
+    "cif_file": "candidate_00003_V3Sn.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 4,
+    "formula": "Ta3Sn",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Nb->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00004_Ta3Sn.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 5,
+    "formula": "Zr3Sn",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Nb->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00005_Zr3Sn.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 6,
+    "formula": "SnMo3",
+    "parent_mp_id": "A15_Nb3Sn",
+    "parent_formula": "Nb3Sn",
+    "substitution": "Nb->Mo",
+    "source_set": 2,
+    "cif_file": "candidate_00006_SnMo3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 7,
+    "formula": "V3Ge",
+    "parent_mp_id": "A15_Nb3Ge",
+    "parent_formula": "Nb3Ge",
+    "substitution": "Nb->V",
+    "source_set": 1,
+    "cif_file": "candidate_00007_V3Ge.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 8,
+    "formula": "Ta3Ge",
+    "parent_mp_id": "A15_Nb3Ge",
+    "parent_formula": "Nb3Ge",
+    "substitution": "Nb->Ta",
+    "source_set": 1,
+    "cif_file": "candidate_00008_Ta3Ge.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 9,
+    "formula": "Zr3Ge",
+    "parent_mp_id": "A15_Nb3Ge",
+    "parent_formula": "Nb3Ge",
+    "substitution": "Nb->Zr",
+    "source_set": 1,
+    "cif_file": "candidate_00009_Zr3Ge.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 10,
+    "formula": "GeMo3",
+    "parent_mp_id": "A15_Nb3Ge",
+    "parent_formula": "Nb3Ge",
+    "substitution": "Nb->Mo",
+    "source_set": 1,
+    "cif_file": "candidate_00010_GeMo3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 11,
+    "formula": "Nb3Si",
+    "parent_mp_id": "A15_V3Si",
+    "parent_formula": "V3Si",
+    "substitution": "V->Nb",
+    "source_set": 1,
+    "cif_file": "candidate_00011_Nb3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 12,
+    "formula": "Ta3Si",
+    "parent_mp_id": "A15_V3Si",
+    "parent_formula": "V3Si",
+    "substitution": "V->Ta",
+    "source_set": 1,
+    "cif_file": "candidate_00012_Ta3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 13,
+    "formula": "Ti3Si",
+    "parent_mp_id": "A15_V3Si",
+    "parent_formula": "V3Si",
+    "substitution": "V->Ti",
+    "source_set": 1,
+    "cif_file": "candidate_00013_Ti3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 14,
+    "formula": "Cr3Si",
+    "parent_mp_id": "A15_V3Si",
+    "parent_formula": "V3Si",
+    "substitution": "V->Cr",
+    "source_set": 1,
+    "cif_file": "candidate_00014_Cr3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 15,
+    "formula": "Nb3Ga",
+    "parent_mp_id": "A15_Nb3Al",
+    "parent_formula": "Nb3Al",
+    "substitution": "Al->Ga",
+    "source_set": 2,
+    "cif_file": "candidate_00015_Nb3Ga.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 16,
+    "formula": "AlV3",
+    "parent_mp_id": "A15_Nb3Al",
+    "parent_formula": "Nb3Al",
+    "substitution": "Nb->V",
+    "source_set": 2,
+    "cif_file": "candidate_00016_AlV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 17,
+    "formula": "Ta3Al",
+    "parent_mp_id": "A15_Nb3Al",
+    "parent_formula": "Nb3Al",
+    "substitution": "Nb->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00017_Ta3Al.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 18,
+    "formula": "Zr3Al",
+    "parent_mp_id": "A15_Nb3Al",
+    "parent_formula": "Nb3Al",
+    "substitution": "Nb->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00018_Zr3Al.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 19,
+    "formula": "AlMo3",
+    "parent_mp_id": "A15_Nb3Al",
+    "parent_formula": "Nb3Al",
+    "substitution": "Nb->Mo",
+    "source_set": 2,
+    "cif_file": "candidate_00019_AlMo3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 20,
+    "formula": "V3In",
+    "parent_mp_id": "A15_V3Ga",
+    "parent_formula": "V3Ga",
+    "substitution": "Ga->In",
+    "source_set": 2,
+    "cif_file": "candidate_00020_V3In.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 21,
+    "formula": "V3Zn",
+    "parent_mp_id": "A15_V3Ga",
+    "parent_formula": "V3Ga",
+    "substitution": "Ga->Zn",
+    "source_set": 2,
+    "cif_file": "candidate_00021_V3Zn.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 22,
+    "formula": "Ta3Ga",
+    "parent_mp_id": "A15_V3Ga",
+    "parent_formula": "V3Ga",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00022_Ta3Ga.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 23,
+    "formula": "Ti3Ga",
+    "parent_mp_id": "A15_V3Ga",
+    "parent_formula": "V3Ga",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00023_Ti3Ga.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 24,
+    "formula": "Cr3Ga",
+    "parent_mp_id": "A15_V3Ga",
+    "parent_formula": "V3Ga",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00024_Cr3Ga.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 25,
+    "formula": "Nb3Al",
+    "parent_mp_id": "A15_Nb3Ga",
+    "parent_formula": "Nb3Ga",
+    "substitution": "Ga->Al",
+    "source_set": 2,
+    "cif_file": "candidate_00025_Nb3Al.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 26,
+    "formula": "Nb3Zn",
+    "parent_mp_id": "A15_Nb3Ga",
+    "parent_formula": "Nb3Ga",
+    "substitution": "Ga->Zn",
+    "source_set": 2,
+    "cif_file": "candidate_00026_Nb3Zn.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 27,
+    "formula": "V3Ga",
+    "parent_mp_id": "A15_Nb3Ga",
+    "parent_formula": "Nb3Ga",
+    "substitution": "Nb->V",
+    "source_set": 2,
+    "cif_file": "candidate_00027_V3Ga.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 28,
+    "formula": "Zr3Ga",
+    "parent_mp_id": "A15_Nb3Ga",
+    "parent_formula": "Nb3Ga",
+    "substitution": "Nb->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00028_Zr3Ga.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 29,
+    "formula": "GaMo3",
+    "parent_mp_id": "A15_Nb3Ga",
+    "parent_formula": "Nb3Ga",
+    "substitution": "Nb->Mo",
+    "source_set": 2,
+    "cif_file": "candidate_00029_GaMo3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 30,
+    "formula": "SiMo3",
+    "parent_mp_id": "A15_Cr3Si",
+    "parent_formula": "Cr3Si",
+    "substitution": "Cr->Mo",
+    "source_set": 1,
+    "cif_file": "candidate_00030_SiMo3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 31,
+    "formula": "SiW3",
+    "parent_mp_id": "A15_Cr3Si",
+    "parent_formula": "Cr3Si",
+    "substitution": "Cr->W",
+    "source_set": 1,
+    "cif_file": "candidate_00031_SiW3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 32,
+    "formula": "V3Si",
+    "parent_mp_id": "A15_Cr3Si",
+    "parent_formula": "Cr3Si",
+    "substitution": "Cr->V",
+    "source_set": 1,
+    "cif_file": "candidate_00032_V3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 33,
+    "formula": "Mn3Si",
+    "parent_mp_id": "A15_Cr3Si",
+    "parent_formula": "Cr3Si",
+    "substitution": "Cr->Mn",
+    "source_set": 1,
+    "cif_file": "candidate_00033_Mn3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 34,
+    "formula": "Cr3Ge",
+    "parent_mp_id": "A15_GeMo3",
+    "parent_formula": "GeMo3",
+    "substitution": "Mo->Cr",
+    "source_set": 1,
+    "cif_file": "candidate_00034_Cr3Ge.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 35,
+    "formula": "GeW3",
+    "parent_mp_id": "A15_GeMo3",
+    "parent_formula": "GeMo3",
+    "substitution": "Mo->W",
+    "source_set": 1,
+    "cif_file": "candidate_00035_GeW3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 36,
+    "formula": "Tc3Ge",
+    "parent_mp_id": "A15_GeMo3",
+    "parent_formula": "GeMo3",
+    "substitution": "Mo->Tc",
+    "source_set": 1,
+    "cif_file": "candidate_00036_Tc3Ge.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 37,
+    "formula": "Hf3Si",
+    "parent_mp_id": "A15_Ta3Si",
+    "parent_formula": "Ta3Si",
+    "substitution": "Ta->Hf",
+    "source_set": 1,
+    "cif_file": "candidate_00037_Hf3Si.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 38,
+    "formula": "GaB2",
+    "parent_mp_id": "MgB2_AlB2",
+    "parent_formula": "AlB2",
+    "substitution": "Al->Ga",
+    "source_set": 1,
+    "cif_file": "candidate_00038_GaB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 39,
+    "formula": "InB2",
+    "parent_mp_id": "MgB2_AlB2",
+    "parent_formula": "AlB2",
+    "substitution": "Al->In",
+    "source_set": 1,
+    "cif_file": "candidate_00039_InB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 40,
+    "formula": "YB2",
+    "parent_mp_id": "MgB2_ScB2",
+    "parent_formula": "ScB2",
+    "substitution": "Sc->Y",
+    "source_set": 1,
+    "cif_file": "candidate_00040_YB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 41,
+    "formula": "LaB2",
+    "parent_mp_id": "MgB2_ScB2",
+    "parent_formula": "ScB2",
+    "substitution": "Sc->La",
+    "source_set": 1,
+    "cif_file": "candidate_00041_LaB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 42,
+    "formula": "TiB2",
+    "parent_mp_id": "MgB2_ScB2",
+    "parent_formula": "ScB2",
+    "substitution": "Sc->Ti",
+    "source_set": 1,
+    "cif_file": "candidate_00042_TiB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 43,
+    "formula": "ZrB2",
+    "parent_mp_id": "MgB2_TiB2",
+    "parent_formula": "TiB2",
+    "substitution": "Ti->Zr",
+    "source_set": 1,
+    "cif_file": "candidate_00043_ZrB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 44,
+    "formula": "HfB2",
+    "parent_mp_id": "MgB2_TiB2",
+    "parent_formula": "TiB2",
+    "substitution": "Ti->Hf",
+    "source_set": 1,
+    "cif_file": "candidate_00044_HfB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 45,
+    "formula": "VB2",
+    "parent_mp_id": "MgB2_TiB2",
+    "parent_formula": "TiB2",
+    "substitution": "Ti->V",
+    "source_set": 1,
+    "cif_file": "candidate_00045_VB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 46,
+    "formula": "ScB2",
+    "parent_mp_id": "MgB2_TiB2",
+    "parent_formula": "TiB2",
+    "substitution": "Ti->Sc",
+    "source_set": 1,
+    "cif_file": "candidate_00046_ScB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 47,
+    "formula": "NbB2",
+    "parent_mp_id": "MgB2_ZrB2",
+    "parent_formula": "ZrB2",
+    "substitution": "Zr->Nb",
+    "source_set": 1,
+    "cif_file": "candidate_00047_NbB2.cif",
+    "num_sites": 3
+  },
+  {
+    "index": 48,
+    "formula": "VN",
+    "parent_mp_id": "NaCl_NbN",
+    "parent_formula": "NbN",
+    "substitution": "Nb->V",
+    "source_set": 1,
+    "cif_file": "candidate_00048_VN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 49,
+    "formula": "TaN",
+    "parent_mp_id": "NaCl_NbN",
+    "parent_formula": "NbN",
+    "substitution": "Nb->Ta",
+    "source_set": 1,
+    "cif_file": "candidate_00049_TaN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 50,
+    "formula": "ZrN",
+    "parent_mp_id": "NaCl_NbN",
+    "parent_formula": "NbN",
+    "substitution": "Nb->Zr",
+    "source_set": 1,
+    "cif_file": "candidate_00050_ZrN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 51,
+    "formula": "MoN",
+    "parent_mp_id": "NaCl_NbN",
+    "parent_formula": "NbN",
+    "substitution": "Nb->Mo",
+    "source_set": 1,
+    "cif_file": "candidate_00051_MoN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 52,
+    "formula": "VC",
+    "parent_mp_id": "NaCl_NbC",
+    "parent_formula": "NbC",
+    "substitution": "Nb->V",
+    "source_set": 1,
+    "cif_file": "candidate_00052_VC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 53,
+    "formula": "TaC",
+    "parent_mp_id": "NaCl_NbC",
+    "parent_formula": "NbC",
+    "substitution": "Nb->Ta",
+    "source_set": 1,
+    "cif_file": "candidate_00053_TaC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 54,
+    "formula": "ZrC",
+    "parent_mp_id": "NaCl_NbC",
+    "parent_formula": "NbC",
+    "substitution": "Nb->Zr",
+    "source_set": 1,
+    "cif_file": "candidate_00054_ZrC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 55,
+    "formula": "MoC",
+    "parent_mp_id": "NaCl_NbC",
+    "parent_formula": "NbC",
+    "substitution": "Nb->Mo",
+    "source_set": 1,
+    "cif_file": "candidate_00055_MoC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 56,
+    "formula": "HfN",
+    "parent_mp_id": "NaCl_TiN",
+    "parent_formula": "TiN",
+    "substitution": "Ti->Hf",
+    "source_set": 1,
+    "cif_file": "candidate_00056_HfN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 57,
+    "formula": "ScN",
+    "parent_mp_id": "NaCl_TiN",
+    "parent_formula": "TiN",
+    "substitution": "Ti->Sc",
+    "source_set": 1,
+    "cif_file": "candidate_00057_ScN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 58,
+    "formula": "TiN",
+    "parent_mp_id": "NaCl_ZrN",
+    "parent_formula": "ZrN",
+    "substitution": "Zr->Ti",
+    "source_set": 1,
+    "cif_file": "candidate_00058_TiN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 59,
+    "formula": "NbN",
+    "parent_mp_id": "NaCl_ZrN",
+    "parent_formula": "ZrN",
+    "substitution": "Zr->Nb",
+    "source_set": 1,
+    "cif_file": "candidate_00059_NbN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 60,
+    "formula": "YN",
+    "parent_mp_id": "NaCl_ZrN",
+    "parent_formula": "ZrN",
+    "substitution": "Zr->Y",
+    "source_set": 1,
+    "cif_file": "candidate_00060_YN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 61,
+    "formula": "CrN",
+    "parent_mp_id": "NaCl_VN",
+    "parent_formula": "VN",
+    "substitution": "V->Cr",
+    "source_set": 1,
+    "cif_file": "candidate_00061_CrN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 62,
+    "formula": "NbC",
+    "parent_mp_id": "NaCl_TaC",
+    "parent_formula": "TaC",
+    "substitution": "Ta->Nb",
+    "source_set": 1,
+    "cif_file": "candidate_00062_NbC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 63,
+    "formula": "HfC",
+    "parent_mp_id": "NaCl_TaC",
+    "parent_formula": "TaC",
+    "substitution": "Ta->Hf",
+    "source_set": 1,
+    "cif_file": "candidate_00063_HfC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 64,
+    "formula": "WC",
+    "parent_mp_id": "NaCl_TaC",
+    "parent_formula": "TaC",
+    "substitution": "Ta->W",
+    "source_set": 1,
+    "cif_file": "candidate_00064_WC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 65,
+    "formula": "CrC",
+    "parent_mp_id": "NaCl_MoC",
+    "parent_formula": "MoC",
+    "substitution": "Mo->Cr",
+    "source_set": 1,
+    "cif_file": "candidate_00065_CrC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 66,
+    "formula": "TcC",
+    "parent_mp_id": "NaCl_MoC",
+    "parent_formula": "MoC",
+    "substitution": "Mo->Tc",
+    "source_set": 1,
+    "cif_file": "candidate_00066_TcC.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 67,
+    "formula": "WN",
+    "parent_mp_id": "NaCl_MoN",
+    "parent_formula": "MoN",
+    "substitution": "Mo->W",
+    "source_set": 1,
+    "cif_file": "candidate_00067_WN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 68,
+    "formula": "TcN",
+    "parent_mp_id": "NaCl_MoN",
+    "parent_formula": "MoN",
+    "substitution": "Mo->Tc",
+    "source_set": 1,
+    "cif_file": "candidate_00068_TcN.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 69,
+    "formula": "Sc(NiB)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Y->Sc",
+    "source_set": 1,
+    "cif_file": "candidate_00069_Sc(NiB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 70,
+    "formula": "La(NiB)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Y->La",
+    "source_set": 1,
+    "cif_file": "candidate_00070_La(NiB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 71,
+    "formula": "Zr(NiB)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Y->Zr",
+    "source_set": 1,
+    "cif_file": "candidate_00071_Zr(NiB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 72,
+    "formula": "Y(BPd)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Ni->Pd",
+    "source_set": 1,
+    "cif_file": "candidate_00072_Y(BPd)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 73,
+    "formula": "Y(BPt)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Ni->Pt",
+    "source_set": 1,
+    "cif_file": "candidate_00073_Y(BPt)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 74,
+    "formula": "Y(CoB)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Ni->Co",
+    "source_set": 1,
+    "cif_file": "candidate_00074_Y(CoB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 75,
+    "formula": "Y(CuB)2",
+    "parent_mp_id": "ThCr2Si2_Y(NiB)2",
+    "parent_formula": "Y(NiB)2",
+    "substitution": "Ni->Cu",
+    "source_set": 1,
+    "cif_file": "candidate_00075_Y(CuB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 76,
+    "formula": "Y(NiB)2",
+    "parent_mp_id": "ThCr2Si2_La(NiB)2",
+    "parent_formula": "La(NiB)2",
+    "substitution": "La->Y",
+    "source_set": 1,
+    "cif_file": "candidate_00076_Y(NiB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 77,
+    "formula": "Ce(NiB)2",
+    "parent_mp_id": "ThCr2Si2_La(NiB)2",
+    "parent_formula": "La(NiB)2",
+    "substitution": "La->Ce",
+    "source_set": 1,
+    "cif_file": "candidate_00077_Ce(NiB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 78,
+    "formula": "La(BPd)2",
+    "parent_mp_id": "ThCr2Si2_La(NiB)2",
+    "parent_formula": "La(NiB)2",
+    "substitution": "Ni->Pd",
+    "source_set": 1,
+    "cif_file": "candidate_00078_La(BPd)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 79,
+    "formula": "La(BPt)2",
+    "parent_mp_id": "ThCr2Si2_La(NiB)2",
+    "parent_formula": "La(NiB)2",
+    "substitution": "Ni->Pt",
+    "source_set": 1,
+    "cif_file": "candidate_00079_La(BPt)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 80,
+    "formula": "La(CoB)2",
+    "parent_mp_id": "ThCr2Si2_La(NiB)2",
+    "parent_formula": "La(NiB)2",
+    "substitution": "Ni->Co",
+    "source_set": 1,
+    "cif_file": "candidate_00080_La(CoB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 81,
+    "formula": "La(CuB)2",
+    "parent_mp_id": "ThCr2Si2_La(NiB)2",
+    "parent_formula": "La(NiB)2",
+    "substitution": "Ni->Cu",
+    "source_set": 1,
+    "cif_file": "candidate_00081_La(CuB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 82,
+    "formula": "Lu(BPd)2",
+    "parent_mp_id": "ThCr2Si2_Lu(NiB)2",
+    "parent_formula": "Lu(NiB)2",
+    "substitution": "Ni->Pd",
+    "source_set": 1,
+    "cif_file": "candidate_00082_Lu(BPd)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 83,
+    "formula": "Lu(BPt)2",
+    "parent_mp_id": "ThCr2Si2_Lu(NiB)2",
+    "parent_formula": "Lu(NiB)2",
+    "substitution": "Ni->Pt",
+    "source_set": 1,
+    "cif_file": "candidate_00083_Lu(BPt)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 84,
+    "formula": "Lu(CoB)2",
+    "parent_mp_id": "ThCr2Si2_Lu(NiB)2",
+    "parent_formula": "Lu(NiB)2",
+    "substitution": "Ni->Co",
+    "source_set": 1,
+    "cif_file": "candidate_00084_Lu(CoB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 85,
+    "formula": "Lu(CuB)2",
+    "parent_mp_id": "ThCr2Si2_Lu(NiB)2",
+    "parent_formula": "Lu(NiB)2",
+    "substitution": "Ni->Cu",
+    "source_set": 1,
+    "cif_file": "candidate_00085_Lu(CuB)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 86,
+    "formula": "Sc(BPd)2",
+    "parent_mp_id": "ThCr2Si2_Y(BPd)2",
+    "parent_formula": "Y(BPd)2",
+    "substitution": "Y->Sc",
+    "source_set": 1,
+    "cif_file": "candidate_00086_Sc(BPd)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 87,
+    "formula": "Zr(BPd)2",
+    "parent_mp_id": "ThCr2Si2_Y(BPd)2",
+    "parent_formula": "Y(BPd)2",
+    "substitution": "Y->Zr",
+    "source_set": 1,
+    "cif_file": "candidate_00087_Zr(BPd)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 88,
+    "formula": "Y(BRh)2",
+    "parent_mp_id": "ThCr2Si2_Y(BPd)2",
+    "parent_formula": "Y(BPd)2",
+    "substitution": "Pd->Rh",
+    "source_set": 1,
+    "cif_file": "candidate_00088_Y(BRh)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 89,
+    "formula": "Ba(CoAs)2",
+    "parent_mp_id": "ThCr2Si2_Ba(FeAs)2",
+    "parent_formula": "Ba(FeAs)2",
+    "substitution": "Fe->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00089_Ba(CoAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 90,
+    "formula": "Ba(MnAs)2",
+    "parent_mp_id": "ThCr2Si2_Ba(FeAs)2",
+    "parent_formula": "Ba(FeAs)2",
+    "substitution": "Fe->Mn",
+    "source_set": 2,
+    "cif_file": "candidate_00090_Ba(MnAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 91,
+    "formula": "Ba(AsRu)2",
+    "parent_mp_id": "ThCr2Si2_Ba(FeAs)2",
+    "parent_formula": "Ba(FeAs)2",
+    "substitution": "Fe->Ru",
+    "source_set": 2,
+    "cif_file": "candidate_00091_Ba(AsRu)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 92,
+    "formula": "Sr(CoAs)2",
+    "parent_mp_id": "ThCr2Si2_Sr(FeAs)2",
+    "parent_formula": "Sr(FeAs)2",
+    "substitution": "Fe->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00092_Sr(CoAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 93,
+    "formula": "Sr(MnAs)2",
+    "parent_mp_id": "ThCr2Si2_Sr(FeAs)2",
+    "parent_formula": "Sr(FeAs)2",
+    "substitution": "Fe->Mn",
+    "source_set": 2,
+    "cif_file": "candidate_00093_Sr(MnAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 94,
+    "formula": "Sr(AsRu)2",
+    "parent_mp_id": "ThCr2Si2_Sr(FeAs)2",
+    "parent_formula": "Sr(FeAs)2",
+    "substitution": "Fe->Ru",
+    "source_set": 2,
+    "cif_file": "candidate_00094_Sr(AsRu)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 95,
+    "formula": "Ca(CoAs)2",
+    "parent_mp_id": "ThCr2Si2_Ca(FeAs)2",
+    "parent_formula": "Ca(FeAs)2",
+    "substitution": "Fe->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00095_Ca(CoAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 96,
+    "formula": "Ca(MnAs)2",
+    "parent_mp_id": "ThCr2Si2_Ca(FeAs)2",
+    "parent_formula": "Ca(FeAs)2",
+    "substitution": "Fe->Mn",
+    "source_set": 2,
+    "cif_file": "candidate_00096_Ca(MnAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 97,
+    "formula": "Ca(AsRu)2",
+    "parent_mp_id": "ThCr2Si2_Ca(FeAs)2",
+    "parent_formula": "Ca(FeAs)2",
+    "substitution": "Fe->Ru",
+    "source_set": 2,
+    "cif_file": "candidate_00097_Ca(AsRu)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 98,
+    "formula": "Ba(AsRh)2",
+    "parent_mp_id": "ThCr2Si2_Ba(CoAs)2",
+    "parent_formula": "Ba(CoAs)2",
+    "substitution": "Co->Rh",
+    "source_set": 2,
+    "cif_file": "candidate_00098_Ba(AsRh)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 99,
+    "formula": "Ba(AsIr)2",
+    "parent_mp_id": "ThCr2Si2_Ba(CoAs)2",
+    "parent_formula": "Ba(CoAs)2",
+    "substitution": "Co->Ir",
+    "source_set": 2,
+    "cif_file": "candidate_00099_Ba(AsIr)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 100,
+    "formula": "Ba(FeAs)2",
+    "parent_mp_id": "ThCr2Si2_Ba(CoAs)2",
+    "parent_formula": "Ba(CoAs)2",
+    "substitution": "Co->Fe",
+    "source_set": 2,
+    "cif_file": "candidate_00100_Ba(FeAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 101,
+    "formula": "Ba(NiAs)2",
+    "parent_mp_id": "ThCr2Si2_Ba(CoAs)2",
+    "parent_formula": "Ba(CoAs)2",
+    "substitution": "Co->Ni",
+    "source_set": 2,
+    "cif_file": "candidate_00101_Ba(NiAs)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 102,
+    "formula": "Sc(FeP)2",
+    "parent_mp_id": "ThCr2Si2_La(FeP)2",
+    "parent_formula": "La(FeP)2",
+    "substitution": "La->Sc",
+    "source_set": 2,
+    "cif_file": "candidate_00102_Sc(FeP)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 103,
+    "formula": "Y(FeP)2",
+    "parent_mp_id": "ThCr2Si2_La(FeP)2",
+    "parent_formula": "La(FeP)2",
+    "substitution": "La->Y",
+    "source_set": 2,
+    "cif_file": "candidate_00103_Y(FeP)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 104,
+    "formula": "Ce(FeP)2",
+    "parent_mp_id": "ThCr2Si2_La(FeP)2",
+    "parent_formula": "La(FeP)2",
+    "substitution": "La->Ce",
+    "source_set": 2,
+    "cif_file": "candidate_00104_Ce(FeP)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 105,
+    "formula": "La(CoP)2",
+    "parent_mp_id": "ThCr2Si2_La(FeP)2",
+    "parent_formula": "La(FeP)2",
+    "substitution": "Fe->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00105_La(CoP)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 106,
+    "formula": "La(MnP)2",
+    "parent_mp_id": "ThCr2Si2_La(FeP)2",
+    "parent_formula": "La(FeP)2",
+    "substitution": "Fe->Mn",
+    "source_set": 2,
+    "cif_file": "candidate_00106_La(MnP)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 107,
+    "formula": "La(PRu)2",
+    "parent_mp_id": "ThCr2Si2_La(FeP)2",
+    "parent_formula": "La(FeP)2",
+    "substitution": "Fe->Ru",
+    "source_set": 2,
+    "cif_file": "candidate_00107_La(PRu)2.cif",
+    "num_sites": 10
+  },
+  {
+    "index": 108,
+    "formula": "V",
+    "parent_mp_id": "BCC_Nb",
+    "parent_formula": "Nb",
+    "substitution": "Nb->V",
+    "source_set": 2,
+    "cif_file": "candidate_00108_V.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 109,
+    "formula": "Ta",
+    "parent_mp_id": "BCC_Nb",
+    "parent_formula": "Nb",
+    "substitution": "Nb->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00109_Ta.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 110,
+    "formula": "Zr",
+    "parent_mp_id": "BCC_Nb",
+    "parent_formula": "Nb",
+    "substitution": "Nb->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00110_Zr.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 111,
+    "formula": "Mo",
+    "parent_mp_id": "BCC_Nb",
+    "parent_formula": "Nb",
+    "substitution": "Nb->Mo",
+    "source_set": 2,
+    "cif_file": "candidate_00111_Mo.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 112,
+    "formula": "Nb",
+    "parent_mp_id": "BCC_V",
+    "parent_formula": "V",
+    "substitution": "V->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00112_Nb.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 113,
+    "formula": "Ti",
+    "parent_mp_id": "BCC_V",
+    "parent_formula": "V",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00113_Ti.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 114,
+    "formula": "Cr",
+    "parent_mp_id": "BCC_V",
+    "parent_formula": "V",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00114_Cr.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 115,
+    "formula": "Hf",
+    "parent_mp_id": "BCC_Ta",
+    "parent_formula": "Ta",
+    "substitution": "Ta->Hf",
+    "source_set": 2,
+    "cif_file": "candidate_00115_Hf.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 116,
+    "formula": "W",
+    "parent_mp_id": "BCC_Ta",
+    "parent_formula": "Ta",
+    "substitution": "Ta->W",
+    "source_set": 2,
+    "cif_file": "candidate_00116_W.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 117,
+    "formula": "Tc",
+    "parent_mp_id": "BCC_Mo",
+    "parent_formula": "Mo",
+    "substitution": "Mo->Tc",
+    "source_set": 2,
+    "cif_file": "candidate_00117_Tc.cif",
+    "num_sites": 2
+  },
+  {
+    "index": 118,
+    "formula": "TiV3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "Zr->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00118_TiV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 119,
+    "formula": "HfV3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "Zr->Hf",
+    "source_set": 2,
+    "cif_file": "candidate_00119_HfV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 120,
+    "formula": "NbV3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "Zr->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00120_NbV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 121,
+    "formula": "YV3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "Zr->Y",
+    "source_set": 2,
+    "cif_file": "candidate_00121_YV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 122,
+    "formula": "ZrNb3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "V->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00122_ZrNb3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 123,
+    "formula": "ZrTa3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00123_ZrTa3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 124,
+    "formula": "ZrTi3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00124_ZrTi3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 125,
+    "formula": "ZrCr3",
+    "parent_mp_id": "Laves_C15_ZrV3",
+    "parent_formula": "ZrV3",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00125_ZrCr3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 126,
+    "formula": "ZrV3",
+    "parent_mp_id": "Laves_C15_HfV3",
+    "parent_formula": "HfV3",
+    "substitution": "Hf->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00126_ZrV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 127,
+    "formula": "TaV3",
+    "parent_mp_id": "Laves_C15_HfV3",
+    "parent_formula": "HfV3",
+    "substitution": "Hf->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00127_TaV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 128,
+    "formula": "HfNb3",
+    "parent_mp_id": "Laves_C15_HfV3",
+    "parent_formula": "HfV3",
+    "substitution": "V->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00128_HfNb3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 129,
+    "formula": "HfTa3",
+    "parent_mp_id": "Laves_C15_HfV3",
+    "parent_formula": "HfV3",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00129_HfTa3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 130,
+    "formula": "HfTi3",
+    "parent_mp_id": "Laves_C15_HfV3",
+    "parent_formula": "HfV3",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00130_HfTi3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 131,
+    "formula": "HfCr3",
+    "parent_mp_id": "Laves_C15_HfV3",
+    "parent_formula": "HfV3",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00131_HfCr3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 132,
+    "formula": "TiNb3",
+    "parent_mp_id": "Laves_C15_ZrNb3",
+    "parent_formula": "ZrNb3",
+    "substitution": "Zr->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00132_TiNb3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 133,
+    "formula": "Nb",
+    "parent_mp_id": "Laves_C15_ZrNb3",
+    "parent_formula": "ZrNb3",
+    "substitution": "Zr->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00133_Nb.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 134,
+    "formula": "YNb3",
+    "parent_mp_id": "Laves_C15_ZrNb3",
+    "parent_formula": "ZrNb3",
+    "substitution": "Zr->Y",
+    "source_set": 2,
+    "cif_file": "candidate_00134_YNb3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 135,
+    "formula": "Zr",
+    "parent_mp_id": "Laves_C15_ZrNb3",
+    "parent_formula": "ZrNb3",
+    "substitution": "Nb->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00135_Zr.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 136,
+    "formula": "ZrMo3",
+    "parent_mp_id": "Laves_C15_ZrNb3",
+    "parent_formula": "ZrNb3",
+    "substitution": "Nb->Mo",
+    "source_set": 2,
+    "cif_file": "candidate_00136_ZrMo3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 137,
+    "formula": "LaV3",
+    "parent_mp_id": "Laves_C15_ScV3",
+    "parent_formula": "ScV3",
+    "substitution": "Sc->La",
+    "source_set": 2,
+    "cif_file": "candidate_00137_LaV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 138,
+    "formula": "ScNb3",
+    "parent_mp_id": "Laves_C15_ScV3",
+    "parent_formula": "ScV3",
+    "substitution": "V->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00138_ScNb3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 139,
+    "formula": "ScTa3",
+    "parent_mp_id": "Laves_C15_ScV3",
+    "parent_formula": "ScV3",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00139_ScTa3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 140,
+    "formula": "ScTi3",
+    "parent_mp_id": "Laves_C15_ScV3",
+    "parent_formula": "ScV3",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00140_ScTi3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 141,
+    "formula": "ScCr3",
+    "parent_mp_id": "Laves_C15_ScV3",
+    "parent_formula": "ScV3",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00141_ScCr3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 142,
+    "formula": "V",
+    "parent_mp_id": "Laves_C15_TiV3",
+    "parent_formula": "TiV3",
+    "substitution": "Ti->V",
+    "source_set": 2,
+    "cif_file": "candidate_00142_V.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 143,
+    "formula": "ScV3",
+    "parent_mp_id": "Laves_C15_TiV3",
+    "parent_formula": "TiV3",
+    "substitution": "Ti->Sc",
+    "source_set": 2,
+    "cif_file": "candidate_00143_ScV3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 144,
+    "formula": "Ta3Ti",
+    "parent_mp_id": "Laves_C15_TiV3",
+    "parent_formula": "TiV3",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00144_Ta3Ti.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 145,
+    "formula": "Ti",
+    "parent_mp_id": "Laves_C15_TiV3",
+    "parent_formula": "TiV3",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00145_Ti.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 146,
+    "formula": "TiCr3",
+    "parent_mp_id": "Laves_C15_TiV3",
+    "parent_formula": "TiV3",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00146_TiCr3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 147,
+    "formula": "YTa3",
+    "parent_mp_id": "Laves_C15_YV3",
+    "parent_formula": "YV3",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00147_YTa3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 148,
+    "formula": "YTi3",
+    "parent_mp_id": "Laves_C15_YV3",
+    "parent_formula": "YV3",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00148_YTi3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 149,
+    "formula": "YCr3",
+    "parent_mp_id": "Laves_C15_YV3",
+    "parent_formula": "YV3",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00149_YCr3.cif",
+    "num_sites": 8
+  },
+  {
+    "index": 150,
+    "formula": "MnGaPd2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ni->Pd",
+    "source_set": 2,
+    "cif_file": "candidate_00150_MnGaPd2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 151,
+    "formula": "MnGaPt2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ni->Pt",
+    "source_set": 2,
+    "cif_file": "candidate_00151_MnGaPt2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 152,
+    "formula": "MnGaCo2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ni->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00152_MnGaCo2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 153,
+    "formula": "MnGaCu2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ni->Cu",
+    "source_set": 2,
+    "cif_file": "candidate_00153_MnGaCu2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 154,
+    "formula": "CrGaNi2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Mn->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00154_CrGaNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 155,
+    "formula": "GaFeNi2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Mn->Fe",
+    "source_set": 2,
+    "cif_file": "candidate_00155_GaFeNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 156,
+    "formula": "GaReNi2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Mn->Re",
+    "source_set": 2,
+    "cif_file": "candidate_00156_GaReNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 157,
+    "formula": "MnAlNi2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ga->Al",
+    "source_set": 2,
+    "cif_file": "candidate_00157_MnAlNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 158,
+    "formula": "MnInNi2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ga->In",
+    "source_set": 2,
+    "cif_file": "candidate_00158_MnInNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 159,
+    "formula": "MnZnNi2",
+    "parent_mp_id": "Heusler_L21_MnGaNi2",
+    "parent_formula": "MnGaNi2",
+    "substitution": "Ga->Zn",
+    "source_set": 2,
+    "cif_file": "candidate_00159_MnZnNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 160,
+    "formula": "TiSnPd2",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ni->Pd",
+    "source_set": 2,
+    "cif_file": "candidate_00160_TiSnPd2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 161,
+    "formula": "TiSnPt2",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ni->Pt",
+    "source_set": 2,
+    "cif_file": "candidate_00161_TiSnPt2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 162,
+    "formula": "TiCo2Sn",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ni->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00162_TiCo2Sn.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 163,
+    "formula": "TiCu2Sn",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ni->Cu",
+    "source_set": 2,
+    "cif_file": "candidate_00163_TiCu2Sn.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 164,
+    "formula": "ZrNi2Sn",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ti->Zr",
+    "source_set": 2,
+    "cif_file": "candidate_00164_ZrNi2Sn.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 165,
+    "formula": "HfNi2Sn",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ti->Hf",
+    "source_set": 2,
+    "cif_file": "candidate_00165_HfNi2Sn.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 166,
+    "formula": "VNi2Sn",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ti->V",
+    "source_set": 2,
+    "cif_file": "candidate_00166_VNi2Sn.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 167,
+    "formula": "ScNi2Sn",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Ti->Sc",
+    "source_set": 2,
+    "cif_file": "candidate_00167_ScNi2Sn.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 168,
+    "formula": "TiNi2Ge",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Sn->Ge",
+    "source_set": 2,
+    "cif_file": "candidate_00168_TiNi2Ge.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 169,
+    "formula": "TiNi2Pb",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Sn->Pb",
+    "source_set": 2,
+    "cif_file": "candidate_00169_TiNi2Pb.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 170,
+    "formula": "TiInNi2",
+    "parent_mp_id": "Heusler_L21_TiNi2Sn",
+    "parent_formula": "TiNi2Sn",
+    "substitution": "Sn->In",
+    "source_set": 2,
+    "cif_file": "candidate_00170_TiInNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 171,
+    "formula": "MnAlAg2",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Cu->Ag",
+    "source_set": 2,
+    "cif_file": "candidate_00171_MnAlAg2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 172,
+    "formula": "MnAlAu2",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Cu->Au",
+    "source_set": 2,
+    "cif_file": "candidate_00172_MnAlAu2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 173,
+    "formula": "MnAlZn2",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Cu->Zn",
+    "source_set": 2,
+    "cif_file": "candidate_00173_MnAlZn2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 174,
+    "formula": "AlCrCu2",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Mn->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00174_AlCrCu2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 175,
+    "formula": "AlFeCu2",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Mn->Fe",
+    "source_set": 2,
+    "cif_file": "candidate_00175_AlFeCu2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 176,
+    "formula": "AlCu2Re",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Mn->Re",
+    "source_set": 2,
+    "cif_file": "candidate_00176_AlCu2Re.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 177,
+    "formula": "MnInCu2",
+    "parent_mp_id": "Heusler_L21_MnAlCu2",
+    "parent_formula": "MnAlCu2",
+    "substitution": "Al->In",
+    "source_set": 2,
+    "cif_file": "candidate_00177_MnInCu2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 178,
+    "formula": "MnNi2Ge",
+    "parent_mp_id": "Heusler_L21_MnGePd2",
+    "parent_formula": "MnGePd2",
+    "substitution": "Pd->Ni",
+    "source_set": 1,
+    "cif_file": "candidate_00178_MnNi2Ge.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 179,
+    "formula": "MnGePt2",
+    "parent_mp_id": "Heusler_L21_MnGePd2",
+    "parent_formula": "MnGePd2",
+    "substitution": "Pd->Pt",
+    "source_set": 1,
+    "cif_file": "candidate_00179_MnGePt2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 180,
+    "formula": "MnGeRh2",
+    "parent_mp_id": "Heusler_L21_MnGePd2",
+    "parent_formula": "MnGePd2",
+    "substitution": "Pd->Rh",
+    "source_set": 1,
+    "cif_file": "candidate_00180_MnGeRh2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 181,
+    "formula": "CrGePd2",
+    "parent_mp_id": "Heusler_L21_MnGePd2",
+    "parent_formula": "MnGePd2",
+    "substitution": "Mn->Cr",
+    "source_set": 1,
+    "cif_file": "candidate_00181_CrGePd2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 182,
+    "formula": "FeGePd2",
+    "parent_mp_id": "Heusler_L21_MnGePd2",
+    "parent_formula": "MnGePd2",
+    "substitution": "Mn->Fe",
+    "source_set": 1,
+    "cif_file": "candidate_00182_FeGePd2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 183,
+    "formula": "ReGePd2",
+    "parent_mp_id": "Heusler_L21_MnGePd2",
+    "parent_formula": "MnGePd2",
+    "substitution": "Mn->Re",
+    "source_set": 1,
+    "cif_file": "candidate_00183_ReGePd2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 184,
+    "formula": "AlVPd2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "Ni->Pd",
+    "source_set": 2,
+    "cif_file": "candidate_00184_AlVPd2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 185,
+    "formula": "AlVPt2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "Ni->Pt",
+    "source_set": 2,
+    "cif_file": "candidate_00185_AlVPt2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 186,
+    "formula": "AlVCo2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "Ni->Co",
+    "source_set": 2,
+    "cif_file": "candidate_00186_AlVCo2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 187,
+    "formula": "AlVCu2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "Ni->Cu",
+    "source_set": 2,
+    "cif_file": "candidate_00187_AlVCu2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 188,
+    "formula": "NbAlNi2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "V->Nb",
+    "source_set": 2,
+    "cif_file": "candidate_00188_NbAlNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 189,
+    "formula": "TaAlNi2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "V->Ta",
+    "source_set": 2,
+    "cif_file": "candidate_00189_TaAlNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 190,
+    "formula": "TiAlNi2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "V->Ti",
+    "source_set": 2,
+    "cif_file": "candidate_00190_TiAlNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 191,
+    "formula": "AlCrNi2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "V->Cr",
+    "source_set": 2,
+    "cif_file": "candidate_00191_AlCrNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 192,
+    "formula": "VGaNi2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "Al->Ga",
+    "source_set": 2,
+    "cif_file": "candidate_00192_VGaNi2.cif",
+    "num_sites": 16
+  },
+  {
+    "index": 193,
+    "formula": "VInNi2",
+    "parent_mp_id": "Heusler_L21_AlVNi2",
+    "parent_formula": "AlVNi2",
+    "substitution": "Al->In",
+    "source_set": 2,
+    "cif_file": "candidate_00193_VInNi2.cif",
+    "num_sites": 16
+  }
+]
