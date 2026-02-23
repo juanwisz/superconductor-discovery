@@ -34,8 +34,8 @@ from matgl.ext.ase import M3GNetCalculator, Relaxer
 **Fix:** Use PyTorch 2.3.0. Already patched: `dgl/graphbolt/__init__.py` wrapped in try/except, and `matgl/models/__init__.py` has try/except around CHGNet import (CHGNet triggers the DGL graphbolt chain, not needed for M3GNet).
 
 ### `ImportError: cannot import name 'ExpCellFilter' from 'ase.constraints'`
-**Cause:** ASE 3.27+ renamed `ExpCellFilter` to `FrechetCellFilter`. The old standalone `m3gnet` package (used by `02_ml_screening.py`) is broken.
-**Fix:** Don't use old `m3gnet` package. Use `matgl` via `run_pipeline.py`. `02_ml_screening.py` is permanently broken.
+**Cause:** ASE 3.27+ renamed `ExpCellFilter` to `FrechetCellFilter`. The old standalone `m3gnet` package is broken.
+**Fix:** Don't use old `m3gnet` package. Use `matgl` via `src/tools/relax_m3gnet.py`.
 
 ## Pipeline role
 

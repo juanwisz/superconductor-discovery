@@ -122,36 +122,42 @@ The pipeline has known systematic biases that we discuss transparently:
 ```
 superconductor/
 |-- src/
-|   |-- orchestrator.py          # Central pipeline manager and candidate tracker
-|   |-- run_pipeline.py          # ML screening pipeline (M3GNet, MEGNet, BEE-NET)
-|   |-- 01_generate_candidates.py  # Crystal structure generation
-|   |-- 03_dft_validation.py     # Quantum ESPRESSO input/output handling
-|   |-- 04_analysis.py           # Publication figures and tables
-|   |-- check_novelty.py         # Cross-reference against known databases
+|   |-- tools/                     # Modular CLI tools (JSON stdout, logs stderr)
+|   |   |-- build_structure.py     # Build CIF from prototype + species
+|   |   |-- generate_candidates.py # Wyckoff-site elemental substitution
+|   |   |-- relax_m3gnet.py        # M3GNet structural relaxation
+|   |   |-- predict_eform.py       # MEGNet formation energy
+|   |   |-- predict_bandgap.py     # MEGNet band gap (MFI model)
+|   |   |-- predict_tc.py          # BEE-NET CSO ensemble Tc prediction
+|   |   |-- check_novelty.py       # Cross-reference against known databases
+|   |   |-- qe_input.py            # QE input file generation
+|   |   |-- qe_run.py              # QE calculation runner
+|   |   |-- qe_parse.py            # QE output parser
+|   |-- orchestrator.py            # Candidate table, scoring, summary
+|   |-- 03_dft_validation.py       # Legacy DFT validation (being replaced)
+|   |-- 04_analysis.py             # Publication figures and tables
+|   |-- check_novelty.py           # Novelty check library
 |   |-- utils/
-|       |-- prototypes.py        # Crystal structure template definitions
-|       |-- structures.py        # Elemental substitution engine
-|       |-- elements.py          # Element classification and properties
+|       |-- prototypes.py          # Crystal structure template definitions
+|       |-- structures.py          # Elemental substitution engine
+|       |-- betenet_bridge.py      # BEE-NET loading and alpha2F analysis
+|       |-- qe_parsers.py          # QE output parsing functions
+|       |-- elements.py            # Element classification and properties
 |
 |-- data/
-|   |-- candidates/
-|   |   |-- raw/                 # 194 generated CIF crystal structure files
-|   |   |-- shortlisted/         # 10 candidates selected for DFT validation
-|   |-- ml_predictions/          # Screening results (all stages)
-|   |-- dft_results/             # Quantum ESPRESSO outputs
-|   |-- reference_databases/     # Known superconductor databases for novelty checks
-|   |-- candidates_table.json    # Unified state tracker for all 499 candidates
+|   |-- candidates/                # Generated CIF files
+|   |-- ml_predictions/            # Screening results
+|   |-- dft_results/               # Quantum ESPRESSO outputs
+|   |-- reference_databases/       # Known superconductor databases
+|   |-- candidates_table.json      # Unified state tracker
 |
 |-- paper/
-|   |-- manuscript.tex           # Publication manuscript (Physical Review B format)
-|   |-- references.bib           # Bibliography
-|   |-- figures/                 # Publication-quality figures (PDF)
-|
-|-- figures/                     # Preview figures (PNG)
+|   |-- manuscript.tex             # Publication manuscript
+|   |-- references.bib
 |
 |-- external/
-|   |-- BETE-NET/                # BEE-NET model weights and inference code
-|   |-- q-e-qe-7.4/             # Quantum ESPRESSO source code
+|   |-- BETE-NET/                  # BEE-NET model weights and inference code
+|   |-- q-e-qe-7.4/               # Quantum ESPRESSO binaries
 ```
 
 ## Reproducing the results
@@ -176,23 +182,37 @@ pip install matgl==2.0.6 pymatgen e3nn torch_geometric
 
 ### Running
 
+Each pipeline stage is a standalone CLI tool that outputs JSON to stdout. Claude orchestrates them, but they can also be run manually:
+
 ```bash
 source .venv/bin/activate
 
-# Generate candidate structures
-python -m src.01_generate_candidates
+# Build a single candidate structure
+python -m src.tools.build_structure --prototype A15 --species '{"A":"V","B":"In"}' --output data/candidates/V3In.cif
 
-# Run ML screening (M3GNet + MEGNet + BEE-NET)
-python src/run_pipeline.py
+# Relax with M3GNet
+python -m src.tools.relax_m3gnet data/candidates/V3In.cif --output data/candidates/V3In_relaxed.cif
+
+# Screen: formation energy, band gap, Tc
+python -m src.tools.predict_eform data/candidates/V3In_relaxed.cif
+python -m src.tools.predict_bandgap data/candidates/V3In_relaxed.cif
+python -m src.tools.predict_tc data/candidates/V3In_relaxed.cif
 
 # Check novelty against known databases
-python -m src.check_novelty
+python -m src.tools.check_novelty --formula "V3In"
+
+# DFT validation (Quantum ESPRESSO)
+python -m src.tools.qe_input --cif data/candidates/V3In_relaxed.cif --calc-type vc-relax \
+  --pseudo-dir data/pseudopotentials --output data/dft_results/V3In/relax.in
+python -m src.tools.qe_run --input data/dft_results/V3In/relax.in \
+  --binary external/q-e-qe-7.4/bin/pw.x --ncores 8
+python -m src.tools.qe_parse --output data/dft_results/V3In/relax.out --calc-type vc-relax
 
 # Generate publication figures
 python src/04_analysis.py
 ```
 
-The full ML screening pipeline runs in **under one hour** on an Apple M4 Pro.
+The full ML screening of ~500 candidates runs in **under one hour** on an Apple M4 Pro.
 
 ## How to read the data
 

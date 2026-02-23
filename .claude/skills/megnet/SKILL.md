@@ -18,7 +18,7 @@ Two MEGNet models used in the pipeline:
 
 - Eform validation: [eform-validation.md](eform-validation.md)
 - BandGap MFI model bug: [bandgap-bug.md](bandgap-bug.md)
-- Code: `src/run_pipeline.py` (`screen_megnet_eform()`, `screen_megnet_bandgap()`)
+- Code: `src/tools/predict_eform.py`, `src/tools/predict_bandgap.py`
 
 ## Setup
 
