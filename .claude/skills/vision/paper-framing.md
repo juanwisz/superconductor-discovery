@@ -10,8 +10,8 @@ Superconductors are the first case study that demonstrates the platform works.
 
 ## The contribution
 
-- Pipeline: automated candidate generation + ML screening + DFT validation
-- Intelligent filtering: LLM as scientific orchestrator making judgment calls at every stage
+- AI-guided adaptive discovery: the agent reasons about mechanisms, searches literature, and adapts strategy — not just automation
+- Modular tool architecture: ML models and DFT as composable CLI tools that the agent orchestrates based on context
 - Distributed collaboration model: web mode for accessibility, local mode for power users
 - Public table with real candidates: demonstrates the platform produces real science
 
@@ -27,3 +27,11 @@ Superconductors are the first case study that demonstrates the platform works.
 GENIUS (Soleymanibrojeni et al., 2025) built infrastructure for automating QE input generation — tested on 295 known materials, 80% first-pass success. That's making DFT accessible.
 
 This project uses LLM intelligence for actual discovery: finding novel superconductors that don't exist in any database. The LLM doesn't just set up calculations — it drives the entire scientific campaign.
+
+## Distinction from static pipelines
+
+A static pipeline runs the same sequence regardless of what it finds. This system adapts:
+- If a family is saturated, the agent pivots to unexplored composition spaces
+- If a model systematically fails (BEE-NET underestimates MgB2 by 3.6x), the agent accounts for bias
+- If literature contradicts a prediction, the agent updates its strategy
+- The same tools, used differently based on accumulated knowledge — that's the difference
